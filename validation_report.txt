@@ -1,0 +1,103 @@
+=== validating cases.xlsx ===
+variety: greedy fails in 20 S cases, route trap in 20 S cases, rule ratio bins 9/8/9
+45-00 PASS
+45-01 PASS
+45-02 PASS
+45-03 PASS
+45-04 PASS
+45-05 PASS
+45-06 PASS
+45-07 PASS
+45-08 PASS
+45-09 PASS
+45-10 PASS
+45-11 PASS
+45-12 PASS
+45-13 PASS
+45-14 PASS
+45-15 PASS
+45-16 PASS
+45-17 PASS
+45-18 PASS
+45-19 PASS
+45-20 PASS
+45-21 PASS
+45-22 PASS
+45-23 PASS
+45-24 PASS
+45-25 PASS
+45-26 PASS
+45-27 PASS
+45-28 PASS
+45-29 PASS
+45-30 PASS
+45-31 PASS
+45-32 PASS
+45-33 PASS
+45-34 PASS
+45-35 PASS
+45-36 PASS
+45-37 PASS
+45-38 PASS
+45-39 PASS
+45-40 PASS
+45-41 PASS
+45-42 PASS
+45-43 PASS
+45-44 PASS
+45-45 PASS
+45-46 PASS
+45-47 PASS
+45-48 PASS
+45-49 PASS
+RESULT: PASS
+
+=== test copies in validator/tests ===
+--- broken_A1.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V2 crate 1 has a value out of range
+--- broken_A2.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V3 road 0 goes to a location that does not exist
+--- broken_A3.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V5 pattern 0 count is 11 but real count is 10
+--- broken_A4.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V6 tour_length is 2995 but the planted tour is 2988
+--- broken_A5.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V5 claim cargo_opt is 338 but the real optimum is 333
+--- broken_A6.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V7 earthquake: medicine and tools below 45%
+--- broken_A7.xlsx: REJECTED (as expected)
+    45-01 FAIL
+    V5 edit_bound 0 but true distance is 4
+--- broken_B1.xlsx: REJECTED (as expected)
+    45-22 FAIL
+    V4 road 2 is in two waves
+--- broken_B2.xlsx: REJECTED (as expected)
+    45-22 FAIL
+    V6 cover does not have exactly k distinct nodes
+    V6 planted cover misses an edge
+--- broken_B3.xlsx: REJECTED (as expected)
+    45-22 FAIL
+    V6 planted switches break rule 7
+--- broken_B4.xlsx: REJECTED (as expected)
+    45-22 FAIL
+    V6 planted rations add up to 4592, target is 4593
+--- broken_B5.xlsx: REJECTED (as expected)
+    45-22 FAIL
+    V2 ticks go down at alarm 6
+--- broken_B6.xlsx: REJECTED (as expected)
+    GLOBAL FAIL V1 sheet roads header is ['case_id', 'road_no', 'u', 'v', 'mins', 'cable']
+--- broken_B7.xlsx: REJECTED (as expected)
+    45-22 FAIL
+    V2 alarms per tick 3.125 not in 1.2..1.8
+--- broken_C1.xlsx: REJECTED (as expected)
+    45-47 FAIL
+    V8 best looking crate trap: greedy gets 200 of 200 (more than 60%)
+--- valid_case_A.xlsx: PASS (as expected)
+--- valid_case_B.xlsx: PASS (as expected)
+--- valid_case_C.xlsx: PASS (as expected)
