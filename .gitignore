@@ -13,3 +13,7 @@ __pycache__/
 .vscode/
 
 repository.txt
+# Iteration 2: master dataset (too large for GitHub), loader index, submission zip
+Data_Phase2/
+data/cache/
+*.zip
