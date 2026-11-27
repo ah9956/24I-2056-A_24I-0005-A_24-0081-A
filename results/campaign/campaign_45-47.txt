@@ -1,0 +1,70 @@
+Campaign on case 45-47 (tier X, case study 6), truck capacity 40 kg
+
+Day 1: Normal. Destination 860, 0 roads closed, 1110 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 1 -> 3 -> 9 -> 616 -> 773 -> 46 -> 473 -> 860
+  route cost 251 (out 126, back 125); baseline fewest-roads cost 299
+  truck (0/1 DP): value 200, 40 kg, 2 crates; baseline greedy value 110
+  windows: 2147 available, DP value 3731 (54 windows), greedy-EFT value 3041, most windows 56
+  cable: Kruskal 34608 over 1109 roads, Prim 34608
+  alarms: 4683 released, mean wait 704.74 ticks, priority 9+ mean wait 0.2, queue ops heap 171347 vs sorted array 722109
+  checks: 6 run, all passed
+
+Day 2: Storm. Destination 244, 171 roads closed, 1094 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 1 -> 3 -> 9 -> 11 -> 26 -> 204 -> 244
+  route cost 452 (out 226, back 226); baseline fewest-roads cost 552
+  truck (0/1 DP): value 348, 40 kg, 2 crates; baseline greedy value 214
+  windows: 2147 available, DP value 3815 (53 windows), greedy-EFT value 2995, most windows 55
+  cable: Kruskal 36263 over 1093 roads, Prim 36263
+  alarms: 4684 released, mean wait 704.59 ticks, priority 9+ mean wait 0.2, queue ops heap 171351 vs sorted array 722113
+  added alarm 4684 (priority 9) released at tick 1
+  checks: 6 run, all passed
+
+Day 3: Food shortage. Destination 421, 44 roads closed, 1110 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 384 -> 220 -> 154 -> 421
+  route cost 178 (out 92, back 86); baseline fewest-roads cost 178
+  truck (0/1 DP): value 400, 40 kg, 2 crates; baseline greedy value 400
+  windows: 2147 available, DP value 3565 (51 windows), greedy-EFT value 2966, most windows 54
+  cable: Kruskal 35261 over 1109 roads, Prim 35261
+  alarms: 4683 released, mean wait 704.74 ticks, priority 9+ mean wait 0.2, queue ops heap 171347 vs sorted array 722109
+  checks: 6 run, all passed
+
+Day 4: Dangerous area. Destination 860, 487 roads closed, 1039 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 384 -> 126 -> 74 -> 92 -> 93 -> 934 -> 512 -> 473 -> 860
+  route cost 413 (out 207, back 206); baseline fewest-roads cost 508
+  truck (0/1 DP): value 200, 40 kg, 2 crates; baseline greedy value 110
+  windows: 2147 available, DP value 3682 (47 windows), greedy-EFT value 2942, most windows 52
+  cable: Kruskal 38964 over 1038 roads, Prim 38964
+  alarms: 4683 released, mean wait 704.74 ticks, priority 9+ mean wait 0.2, queue ops heap 171347 vs sorted array 722109
+  checks: 6 run, all passed
+
+Day 5: Medical emergency. Destination 244, 414 roads closed, 1053 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 1 -> 3 -> 9 -> 11 -> 26 -> 204 -> 244
+  route cost 304 (out 152, back 152); baseline fewest-roads cost 368
+  truck (0/1 DP): value 200, 40 kg, 2 crates; baseline greedy value 110
+  windows: 2148 available, DP value 3764 (52 windows), greedy-EFT value 2904, most windows 53
+  cable: Kruskal 38262 over 1052 roads, Prim 38262
+  alarms: 4684 released, mean wait 704.59 ticks, priority 9+ mean wait 0.2, queue ops heap 171352 vs sorted array 722112
+  added alarm 4684 (priority 10) released at tick 0
+  checks: 6 run, all passed
+
+Day 6: Flood. Destination 421, 1277 roads closed, 1 locations reachable.
+  trip: skipped: destination unreachable
+  truck: no loading (no trip)
+  windows: 2147 available, DP value 3731 (54 windows), greedy-EFT value 3041, most windows 56
+  cable: Kruskal 0 over 0 roads, Prim 0
+  alarms: 4683 released, mean wait 704.74 ticks, priority 9+ mean wait 0.2, queue ops heap 171347 vs sorted array 722109
+  checks: 3 run, all passed
+
+Day 7: Evacuation. Destination 860, 1277 roads closed, 1 locations reachable.
+  trip: skipped: destination unreachable
+  truck: no loading (evacuation)
+  windows: 2147 available, DP value 3815 (53 windows), greedy-EFT value 2995, most windows 55
+  cable: Kruskal 0 over 0 roads, Prim 0
+  alarms: 4683 released, mean wait 704.74 ticks, priority 9+ mean wait 0.2, queue ops heap 171347 vs sorted array 722109
+  checks: 3 run, all passed
+

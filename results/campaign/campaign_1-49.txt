@@ -1,0 +1,70 @@
+Campaign on case 1-49 (tier X, case study 2), truck capacity 6274 kg
+
+Day 1: Normal. Destination 105, 0 roads closed, 1240 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 2 -> 7 -> 17 -> 105
+  route cost 203 (out 102, back 101); baseline fewest-roads cost 203
+  truck (0/1 DP): value 52933, 6274 kg, 775 crates; baseline greedy value 52929
+  windows: 1588 available, DP value 3038 (48 windows), greedy-EFT value 2508, most windows 51
+  cable: Kruskal 56756 over 1239 roads, Prim 56756
+  alarms: 2847 released, mean wait 389.45 ticks, priority 9+ mean wait 0.47, queue ops heap 94311 vs sorted array 225918
+  checks: 6 run, all passed
+
+Day 2: Storm. Destination 613, 250 roads closed, 1062 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 16 -> 168 -> 302 -> 722 -> 942 -> 40 -> 57 -> 77 -> 329 -> 613
+  route cost 1016 (out 509, back 507); baseline fewest-roads cost 1086
+  truck (0/1 DP): value 75024, 6274 kg, 770 crates; baseline greedy value 75019
+  windows: 1588 available, DP value 2734 (42 windows), greedy-EFT value 1974, most windows 47
+  cable: Kruskal 51726 over 1061 roads, Prim 51726
+  alarms: 2848 released, mean wait 389.32 ticks, priority 9+ mean wait 0.47, queue ops heap 94324 vs sorted array 225923
+  added alarm 2848 (priority 9) released at tick 3
+  checks: 6 run, all passed
+
+Day 3: Food shortage. Destination 714, 361 roads closed, 885 locations reachable.
+  trip: skipped: destination unreachable
+  truck: no loading (no trip)
+  windows: 1588 available, DP value 3001 (45 windows), greedy-EFT value 2486, most windows 51
+  cable: Kruskal 43561 over 884 roads, Prim 43561
+  alarms: 2847 released, mean wait 389.45 ticks, priority 9+ mean wait 0.47, queue ops heap 94311 vs sorted array 225918
+  checks: 3 run, all passed
+
+Day 4: Dangerous area. Destination 105, 250 roads closed, 1062 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 1 -> 91 -> 115 -> 147 ... (13 stops) ... 7 -> 17 -> 105
+  route cost 663 (out 332, back 331); baseline fewest-roads cost 918
+  truck (0/1 DP): value 52933, 6274 kg, 775 crates; baseline greedy value 52929
+  windows: 1588 available, DP value 2978 (53 windows), greedy-EFT value 2656, most windows 55
+  cable: Kruskal 51726 over 1061 roads, Prim 51726
+  alarms: 2847 released, mean wait 389.45 ticks, priority 9+ mean wait 0.47, queue ops heap 94311 vs sorted array 225918
+  checks: 6 run, all passed
+
+Day 5: Medical emergency. Destination 613, 361 roads closed, 885 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 2 -> 7 -> 9 -> 50 -> 731 -> 152 -> 57 -> 77 -> 329 -> 613
+  route cost 406 (out 204, back 202); baseline fewest-roads cost 440
+  truck (0/1 DP): value 94351, 6274 kg, 764 crates; baseline greedy value 94351
+  windows: 1588 available, DP value 2732 (44 windows), greedy-EFT value 2015, most windows 51
+  cable: Kruskal 43561 over 884 roads, Prim 43561
+  alarms: 2848 released, mean wait 389.32 ticks, priority 9+ mean wait 0.47, queue ops heap 94325 vs sorted array 225923
+  added alarm 2848 (priority 10) released at tick 1
+  checks: 6 run, all passed
+
+Day 6: Flood. Destination 714, 611 roads closed, 468 locations reachable.
+  trip: skipped: destination unreachable
+  truck: no loading (no trip)
+  windows: 1588 available, DP value 3038 (48 windows), greedy-EFT value 2508, most windows 51
+  cable: Kruskal 23785 over 467 roads, Prim 23785
+  alarms: 2847 released, mean wait 389.45 ticks, priority 9+ mean wait 0.47, queue ops heap 94311 vs sorted array 225918
+  checks: 3 run, all passed
+
+Day 7: Evacuation. Destination 105, 611 roads closed, 468 locations reachable.
+  trip: one-way
+  route (Dijkstra): 0 -> 563 -> 603 -> 923 -> 816 ... (34 stops) ... 7 -> 17 -> 105
+  route cost 1202 (out 1202, back -); baseline fewest-roads cost 1202
+  truck: no loading (evacuation)
+  windows: 1588 available, DP value 2734 (42 windows), greedy-EFT value 1974, most windows 47
+  cable: Kruskal 23785 over 467 roads, Prim 23785
+  alarms: 2847 released, mean wait 389.45 ticks, priority 9+ mean wait 0.47, queue ops heap 94311 vs sorted array 225918
+  checks: 4 run, all passed
+

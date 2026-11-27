@@ -1,0 +1,127 @@
+Case 1-03: tier S, case study 4
+validation: 0 issue(s)
+A  truck: 8 crates, capacity 41. DP value 254 (36 kg, 5 crates) (claim 254: match); ratio greedy 254 (100.0% of optimum)
+B  route to target_0=4: cheapest cost 59 over 3 roads; fewest roads 2 costing 83
+B  route to target_1=5: cheapest cost 13 over 1 roads; fewest roads 1 costing 13
+B  route to target_2=3: cheapest cost 36 over 2 roads; fewest roads 1 costing 45
+F  cable: Kruskal 177 over 7 roads, Prim 177
+C  windows: 16. Most windows 5 (claim 5: match); best value 345 (claim 345: match); greedy-EFT value 239
+D  alarms: 30 released by tick 29, mean wait 5.57, first five [2, 3, 4, 6, 5]
+E  log of 322 symbols; KMP counts of the six patterns [1, 1, 1, 1, 1, 0] (all match the published counts)
+E  reports: edit distance 1 (bound 1), script rebuilds report_b: True
+E  Huffman: 1585 bits vs fixed-length 1932 bits (82.0%)
+G  chain of 6 stages: best 43665 multiplications, left-to-right 645288
+G  drum length 13: best price 91 (claim 91: match) with 4 pieces; density greedy 91
+H  safety: 29 rules over 7 switches: satisfied, verified True
+H  rations: target 1245: 3 items reach it
+H  tour of 9 sites: 3716 (exact) (claim 3716: match); planted tour 6008
+H  sensors: k = 5: cover of 5 nodes
+H  smallest sensor cover 5 (claim 5: match)
+I  closest sites 2 and 3, squared distance 3961
+I  serial product: 32 x 32 digits -> 64 digits, ends ...563447849528
+
+Case 1-23: tier M, case study 6
+validation: 0 issue(s)
+A  truck: 144 crates, capacity 676. DP value 5720 (676 kg, 82 crates); ratio greedy 5720 (100.0% of optimum)
+B  route to target_0=2: cheapest cost 39 over 1 roads; fewest roads 1 costing 39
+B  route to target_1=10: cheapest cost 147 over 5 roads; fewest roads 4 costing 174
+B  route to target_2=5: cheapest cost 66 over 2 roads; fewest roads 2 costing 66
+F  cable: Kruskal 1920 over 40 roads, Prim 1920
+C  windows: 68. Most windows 12; best value 832; greedy-EFT value 660
+D  alarms: 279 released by tick 278, mean wait 40.66, first five [1, 3, 5, 7, 2]
+E  log of 2800 symbols; KMP counts of the six patterns [21, 1, 285, 1, 1, 0] (all match the published counts)
+E  reports: edit distance 10 (bound 11), script rebuilds report_b: True
+E  Huffman: 10813 bits vs fixed-length 16800 bits (64.4%)
+G  chain of 22 stages: best 335886 multiplications, left-to-right 1211254
+G  drum length 195: best price 1359 with 98 pieces; density greedy 1359
+H  safety: 128 rules over 40 switches: satisfied, verified True
+H  rations: target 1035: 4 items reach it
+H  tour of 11 sites: 3900 (exact); planted tour 10590
+H  sensors: k = 12: cover of 11 nodes
+I  closest sites 0 and 6, squared distance 2320
+I  serial product: 576 x 576 digits -> 1152 digits, ends ...056977216528
+
+Case 1-43: tier L, case study 2
+validation: 0 issue(s)
+A  truck: 641 crates, capacity 1524. DP value 18677 (1524 kg, 269 crates); ratio greedy 18671 (100.0% of optimum)
+B  route to target_0=401: cheapest cost 299 over 10 roads; fewest roads 8 costing 300
+B  route to target_1=899: cheapest cost 294 over 7 roads; fewest roads 7 costing 294
+B  route to target_2=879: cheapest cost 433 over 14 roads; fewest roads 13 costing 492
+F  cable: Kruskal 42190 over 942 roads, Prim 42190
+C  windows: 1782. Most windows 48; best value 3188; greedy-EFT value 2309
+D  alarms: 4082 released by tick 4081, mean wait 801.84, first five [4, 3, 1, 7, 8]
+E  log of 26279 symbols; KMP counts of the six patterns [277, 1, 1, 1, 1, 0] (all match the published counts)
+E  reports: edit distance 125 (bound 137), script rebuilds report_b: True
+E  Huffman: 129129 bits vs fixed-length 157674 bits (81.9%)
+G  chain of 194 stages: best 954650 multiplications, left-to-right 44502048
+G  drum length 1789: best price 19669 with 895 pieces; density greedy 19669
+H  safety: 251 rules over 43 switches: satisfied, verified True
+H  rations: target 5637: 8 items reach it
+H  tour of 204 sites: 14334 (NN + 2-opt); planted tour 16678
+H  sensors: k = 22: cover of 22 nodes
+I  closest sites 159 and 181, squared distance 65
+I  serial product: 2568 x 2560 digits -> 5128 digits, ends ...852485039880
+
+Case 1-49: tier X, case study 2
+validation: 0 issue(s)
+A  truck: 1224 crates, capacity 6274. DP value 52933 (6274 kg, 775 crates); ratio greedy 52929 (100.0% of optimum)
+B  route to target_0=105: cheapest cost 102 over 4 roads; fewest roads 4 costing 102
+B  route to target_1=613: cheapest cost 172 over 8 roads; fewest roads 7 costing 203
+B  route to target_2=714: cheapest cost 197 over 9 roads; fewest roads 8 costing 295
+F  cable: Kruskal 56756 over 1239 roads, Prim 56756
+C  windows: 1985. Most windows 57; best value 3148; greedy-EFT value 2571
+D  alarms: 2847 released by tick 2847, mean wait 389.45, first five [2, 5, 4, 6, 1]
+E  log of 68127 symbols; KMP counts of the six patterns [6, 6, 6, 6, 5, 0] (all match the published counts)
+E  reports: edit distance 59 (bound 69), script rebuilds report_b: True
+E  Huffman: 69923 bits vs fixed-length 408762 bits (17.1%)
+G  chain of 158 stages: best 1001588 multiplications, left-to-right 29025994
+G  drum length 531: best price 4071 with 177 pieces; density greedy 4071
+H  safety: 140 rules over 45 switches: satisfied, verified True
+H  rations: target 9835: 19 items reach it
+H  tour of 256 sites: 16620 (NN + 2-opt); planted tour 18260
+H  sensors: k = 69: cover of 63 nodes
+I  closest sites 38 and 89, squared distance 1
+I  serial product: 4896 x 4896 digits -> 9792 digits, ends ...874063034889
+
+Case 45-47: tier X, case study 6
+validation: 0 issue(s)
+A  truck: 15 crates, capacity 40. DP value 200 (40 kg, 2 crates); ratio greedy 110 (55.0% of optimum)
+B  route to target_0=860: cheapest cost 126 over 8 roads; fewest roads 5 costing 150
+B  route to target_1=244: cheapest cost 116 over 8 roads; fewest roads 5 costing 184
+B  route to target_2=421: cheapest cost 92 over 4 roads; fewest roads 4 costing 92
+F  cable: Kruskal 34608 over 1109 roads, Prim 34608
+C  windows: 2684. Most windows 59; best value 4028; greedy-EFT value 3224
+D  alarms: 4683 released by tick 4683, mean wait 704.74, first five [1, 2, 3, 4, 5]
+E  log of 64411 symbols; KMP counts of the six patterns [28, 1, 1, 1, 0, 0] (all match the published counts)
+E  reports: edit distance 3 (bound 3), script rebuilds report_b: True
+E  Huffman: 332975 bits vs fixed-length 386466 bits (86.2%)
+G  chain of 108 stages: best 747918 multiplications, left-to-right 6444048
+G  drum length 880: best price 7152 with 21 pieces; density greedy 7150
+H  safety: 242 rules over 41 switches: satisfied, verified True
+H  rations: target 1756: 5 items reach it
+H  tour of 419 sites: 20876 (NN + 2-opt); planted tour 24790
+H  sensors: k = 91: cover of 85 nodes
+I  closest sites 111 and 282, squared distance 1
+I  serial product: 64 x 56 digits -> 119 digits, ends ...688125571475
+
+Case 45-48: tier X, case study 1
+validation: 0 issue(s)
+A  truck: 1000 crates, capacity 3382. DP value 34776 (3382 kg, 513 crates); ratio greedy 34771 (100.0% of optimum)
+B  route to target_0=612: cheapest cost 5 over 4 roads; fewest roads 2 costing 122
+B  route to target_1=1778: cheapest cost 10883 over 328 roads; fewest roads 328 costing 10883
+B  route to target_2=1087: cheapest cost 8103 over 245 roads; fewest roads 245 costing 8103
+F  cable: Kruskal 94680 over 1897 roads, Prim 94680
+C  windows: 2115. Most windows 57; best value 3980; greedy-EFT value 3138
+D  alarms: 4409 released by tick 4409, mean wait 883.39, first five [1, 2, 5, 3, 4]
+E  log of 36559 symbols; KMP counts of the six patterns [12, 1, 3, 1, 0, 0] (all match the published counts)
+E  reports: edit distance 29 (bound 30), script rebuilds report_b: True
+E  Huffman: 190010 bits vs fixed-length 219354 bits (86.6%)
+G  chain of 150 stages: best 578878 multiplications, left-to-right 25129016
+G  drum length 1538: best price 3933 with 17 pieces; density greedy 3933
+H  safety: 144 rules over 41 switches: satisfied, verified True
+H  rations: target 7995: 12 items reach it
+H  tour of 282 sites: 17122 (NN + 2-opt); planted tour 19578
+H  sensors: k = 83: cover of 77 nodes
+I  closest sites 59 and 194, squared distance 2
+I  serial product: 4000 x 4000 digits -> 8000 digits, ends ...095917762050
+

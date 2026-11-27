@@ -1,0 +1,846 @@
+{
+ "case_id": "1-43",
+ "tier": "L",
+ "scenario": 2,
+ "capacity": 1524,
+ "days": [
+  {
+   "primary": {
+    "day": 1,
+    "event": "Normal",
+    "destination": 401,
+    "blocked_roads": 0,
+    "mode": "primary",
+    "reachable_locations": 943,
+    "trip": "round trip",
+    "route": [
+     0,
+     430,
+     155,
+     150,
+     19,
+     396,
+     139,
+     749,
+     600,
+     597,
+     401
+    ],
+    "route_roads": 10,
+    "route_cost": 597,
+    "route_out_cost": 299,
+    "route_back_cost": 298,
+    "load_value": 18677,
+    "load_weight": 1524,
+    "load_crates": 269,
+    "windows_available": 1426,
+    "windows_value": 3042,
+    "windows_value_count": 42,
+    "windows_max_count": 43,
+    "cable_cost": 42190,
+    "cable_roads": 942,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147338,
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1524 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 1125954
+   },
+   "baseline": {
+    "day": 1,
+    "event": "Normal",
+    "destination": 401,
+    "blocked_roads": 0,
+    "mode": "baseline",
+    "reachable_locations": 943,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     129,
+     160,
+     367,
+     401
+    ],
+    "route_roads": 8,
+    "route_cost": 599,
+    "route_out_cost": 300,
+    "route_back_cost": 299,
+    "load_value": 18671,
+    "load_weight": 1523,
+    "load_crates": 270,
+    "windows_available": 1426,
+    "windows_value": 2375,
+    "windows_value_count": 43,
+    "windows_max_count": 43,
+    "cable_cost": 42190,
+    "cable_roads": 942,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 797945,
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1523 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 113146
+   }
+  },
+  {
+   "primary": {
+    "day": 2,
+    "event": "Storm",
+    "destination": 899,
+    "blocked_roads": 119,
+    "mode": "primary",
+    "reachable_locations": 813,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     14,
+     53,
+     899
+    ],
+    "route_roads": 7,
+    "route_cost": 862,
+    "route_out_cost": 433,
+    "route_back_cost": 429,
+    "load_value": 26328,
+    "load_weight": 1524,
+    "load_crates": 255,
+    "windows_available": 1426,
+    "windows_value": 2838,
+    "windows_value_count": 41,
+    "windows_max_count": 44,
+    "cable_cost": 36926,
+    "cable_roads": 812,
+    "alarms": 4083,
+    "alarm_mean_wait": 802.65,
+    "alarm_max_wait": 3932,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147480,
+    "extra_alarm": {
+     "alarm_id": 4083,
+     "priority": 9,
+     "released_at": 1
+    },
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1524 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 1109262
+   },
+   "baseline": {
+    "day": 2,
+    "event": "Storm",
+    "destination": 899,
+    "blocked_roads": 119,
+    "mode": "baseline",
+    "reachable_locations": 813,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     14,
+     53,
+     899
+    ],
+    "route_roads": 7,
+    "route_cost": 862,
+    "route_out_cost": 433,
+    "route_back_cost": 429,
+    "load_value": 26327,
+    "load_weight": 1524,
+    "load_crates": 258,
+    "windows_available": 1426,
+    "windows_value": 2196,
+    "windows_value_count": 44,
+    "windows_max_count": 44,
+    "cable_cost": 36926,
+    "cable_roads": 812,
+    "alarms": 4083,
+    "alarm_mean_wait": 802.65,
+    "alarm_max_wait": 3932,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 799014,
+    "extra_alarm": {
+     "alarm_id": 4083,
+     "priority": 9,
+     "released_at": 1
+    },
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1524 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 105073
+   }
+  },
+  {
+   "primary": {
+    "day": 3,
+    "event": "Food shortage",
+    "destination": 879,
+    "blocked_roads": 97,
+    "mode": "primary",
+    "reachable_locations": 874,
+    "trip": "skipped: destination unreachable",
+    "route": null,
+    "route_cost": null,
+    "load": "no loading (no trip)",
+    "windows_available": 1425,
+    "windows_value": 2953,
+    "windows_value_count": 42,
+    "windows_max_count": 44,
+    "cable_cost": 39924,
+    "cable_roads": 873,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147338,
+    "checks": [
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 97609
+   },
+   "baseline": {
+    "day": 3,
+    "event": "Food shortage",
+    "destination": 879,
+    "blocked_roads": 97,
+    "mode": "baseline",
+    "reachable_locations": 874,
+    "trip": "skipped: destination unreachable",
+    "route": null,
+    "route_cost": null,
+    "load": "no loading (no trip)",
+    "windows_available": 1425,
+    "windows_value": 2198,
+    "windows_value_count": 44,
+    "windows_max_count": 44,
+    "cable_cost": 39924,
+    "cable_roads": 873,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 797945,
+    "checks": [
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 92474
+   }
+  },
+  {
+   "primary": {
+    "day": 4,
+    "event": "Dangerous area",
+    "destination": 401,
+    "blocked_roads": 40,
+    "mode": "primary",
+    "reachable_locations": 914,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     129,
+     160,
+     367,
+     401
+    ],
+    "route_roads": 8,
+    "route_cost": 631,
+    "route_out_cost": 316,
+    "route_back_cost": 315,
+    "load_value": 18677,
+    "load_weight": 1524,
+    "load_crates": 269,
+    "windows_available": 1425,
+    "windows_value": 2694,
+    "windows_value_count": 38,
+    "windows_max_count": 40,
+    "cable_cost": 41342,
+    "cable_roads": 913,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147338,
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1524 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 1121598
+   },
+   "baseline": {
+    "day": 4,
+    "event": "Dangerous area",
+    "destination": 401,
+    "blocked_roads": 40,
+    "mode": "baseline",
+    "reachable_locations": 914,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     129,
+     160,
+     367,
+     401
+    ],
+    "route_roads": 8,
+    "route_cost": 631,
+    "route_out_cost": 316,
+    "route_back_cost": 315,
+    "load_value": 18671,
+    "load_weight": 1523,
+    "load_crates": 270,
+    "windows_available": 1425,
+    "windows_value": 1894,
+    "windows_value_count": 40,
+    "windows_max_count": 40,
+    "cable_cost": 41342,
+    "cable_roads": 913,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 797945,
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1523 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 110276
+   }
+  },
+  {
+   "primary": {
+    "day": 5,
+    "event": "Medical emergency",
+    "destination": 899,
+    "blocked_roads": 53,
+    "mode": "primary",
+    "reachable_locations": 904,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     14,
+     53,
+     899
+    ],
+    "route_roads": 7,
+    "route_cost": 584,
+    "route_out_cost": 294,
+    "route_back_cost": 290,
+    "load_value": 36572,
+    "load_weight": 1524,
+    "load_crates": 233,
+    "windows_available": 1426,
+    "windows_value": 2995,
+    "windows_value_count": 42,
+    "windows_max_count": 46,
+    "cable_cost": 41488,
+    "cable_roads": 903,
+    "alarms": 4083,
+    "alarm_mean_wait": 802.65,
+    "alarm_max_wait": 3932,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147480,
+    "extra_alarm": {
+     "alarm_id": 4083,
+     "priority": 10,
+     "released_at": 1
+    },
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1524 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 1118855
+   },
+   "baseline": {
+    "day": 5,
+    "event": "Medical emergency",
+    "destination": 899,
+    "blocked_roads": 53,
+    "mode": "baseline",
+    "reachable_locations": 904,
+    "trip": "round trip",
+    "route": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     14,
+     53,
+     899
+    ],
+    "route_roads": 7,
+    "route_cost": 584,
+    "route_out_cost": 294,
+    "route_back_cost": 290,
+    "load_value": 36572,
+    "load_weight": 1524,
+    "load_crates": 233,
+    "windows_available": 1426,
+    "windows_value": 2256,
+    "windows_value_count": 46,
+    "windows_max_count": 46,
+    "cable_cost": 41488,
+    "cable_roads": 903,
+    "alarms": 4083,
+    "alarm_mean_wait": 802.65,
+    "alarm_max_wait": 3932,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 799014,
+    "extra_alarm": {
+     "alarm_id": 4083,
+     "priority": 10,
+     "released_at": 1
+    },
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "return route uses open roads",
+      "ok": true
+     },
+     {
+      "check": "load 1524 <= capacity 1524",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 110108
+   }
+  },
+  {
+   "primary": {
+    "day": 6,
+    "event": "Flood",
+    "destination": 879,
+    "blocked_roads": 409,
+    "mode": "primary",
+    "reachable_locations": 372,
+    "trip": "skipped: destination unreachable",
+    "route": null,
+    "route_cost": null,
+    "load": "no loading (no trip)",
+    "windows_available": 1426,
+    "windows_value": 3042,
+    "windows_value_count": 42,
+    "windows_max_count": 43,
+    "cable_cost": 18799,
+    "cable_roads": 371,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147338,
+    "checks": [
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 82376
+   },
+   "baseline": {
+    "day": 6,
+    "event": "Flood",
+    "destination": 879,
+    "blocked_roads": 409,
+    "mode": "baseline",
+    "reachable_locations": 372,
+    "trip": "skipped: destination unreachable",
+    "route": null,
+    "route_cost": null,
+    "load": "no loading (no trip)",
+    "windows_available": 1426,
+    "windows_value": 2375,
+    "windows_value_count": 43,
+    "windows_max_count": 43,
+    "cable_cost": 18799,
+    "cable_roads": 371,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 797945,
+    "checks": [
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 69251
+   }
+  },
+  {
+   "primary": {
+    "day": 7,
+    "event": "Evacuation",
+    "destination": 401,
+    "blocked_roads": 409,
+    "mode": "primary",
+    "reachable_locations": 372,
+    "trip": "one-way",
+    "route": [
+     0,
+     876,
+     831,
+     751,
+     409,
+     23,
+     11,
+     8,
+     3,
+     5,
+     129,
+     160,
+     367,
+     401
+    ],
+    "route_roads": 13,
+    "route_cost": 447,
+    "route_out_cost": 447,
+    "route_back_cost": null,
+    "load": "no loading (evacuation)",
+    "windows_available": 1426,
+    "windows_value": 2838,
+    "windows_value_count": 41,
+    "windows_max_count": 44,
+    "cable_cost": 18799,
+    "cable_roads": 371,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 147338,
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 89345
+   },
+   "baseline": {
+    "day": 7,
+    "event": "Evacuation",
+    "destination": 401,
+    "blocked_roads": 409,
+    "mode": "baseline",
+    "reachable_locations": 372,
+    "trip": "one-way",
+    "route": [
+     0,
+     876,
+     831,
+     751,
+     409,
+     23,
+     11,
+     8,
+     3,
+     5,
+     129,
+     160,
+     367,
+     401
+    ],
+    "route_roads": 13,
+    "route_cost": 447,
+    "route_out_cost": 447,
+    "route_back_cost": null,
+    "load": "no loading (evacuation)",
+    "windows_available": 1426,
+    "windows_value": 2196,
+    "windows_value_count": 44,
+    "windows_max_count": 44,
+    "cable_cost": 18799,
+    "cable_roads": 371,
+    "alarms": 4082,
+    "alarm_mean_wait": 801.84,
+    "alarm_max_wait": 3931,
+    "alarm_mean_wait_p9plus": 0.64,
+    "queue_ops": 797945,
+    "checks": [
+     {
+      "check": "route uses open roads and cost adds up",
+      "ok": true
+     },
+     {
+      "check": "staffed windows pairwise compatible",
+      "ok": true
+     },
+     {
+      "check": "cable connects every reachable location",
+      "ok": true
+     },
+     {
+      "check": "alarm released is the most urgent present",
+      "ok": true
+     }
+    ],
+    "all_checks_ok": true,
+    "ops": 69213
+   }
+  }
+ ]
+}

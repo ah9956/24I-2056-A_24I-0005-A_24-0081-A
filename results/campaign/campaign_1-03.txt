@@ -1,0 +1,74 @@
+Campaign on case 1-03 (tier S, case study 4), truck capacity 41 kg
+
+Day 1: Normal. Destination 4, 0 roads closed, 8 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 5 -> 2 -> 4
+  route cost 112 (out 59, back 53); baseline fewest-roads cost 160
+  truck (0/1 DP): value 254, 36 kg, 5 crates; baseline greedy value 254
+  windows: 13 available, DP value 299 (4 windows), greedy-EFT value 239, most windows 5
+  cable: Kruskal 177 over 7 roads, Prim 177
+  alarms: 30 released, mean wait 5.57 ticks, priority 9+ mean wait 0.0, queue ops heap 253 vs sorted array 135
+  checks: 6 run, all passed
+
+Day 2: Storm. Destination 5, 1 roads closed, 8 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 5
+  route cost 40 (out 20, back 20); baseline fewest-roads cost 40
+  truck (0/1 DP): value 321, 41 kg, 5 crates; baseline greedy value 311
+  windows: 13 available, DP value 345 (4 windows), greedy-EFT value 238, most windows 4
+  cable: Kruskal 177 over 7 roads, Prim 177
+  alarms: 31 released, mean wait 6.35 ticks, priority 9+ mean wait 0.0, queue ops heap 297 vs sorted array 146
+  added alarm 31 (priority 9) released at tick 0
+  checks: 6 run, all passed
+
+Day 3: Food shortage. Destination 3, 2 roads closed, 8 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 5 -> 3
+  route cost 71 (out 36, back 35); baseline fewest-roads cost 89
+  truck (0/1 DP): value 254, 36 kg, 5 crates; baseline greedy value 254
+  windows: 13 available, DP value 345 (4 windows), greedy-EFT value 179, most windows 4
+  cable: Kruskal 211 over 7 roads, Prim 211
+  alarms: 30 released, mean wait 5.57 ticks, priority 9+ mean wait 0.0, queue ops heap 253 vs sorted array 135
+  checks: 6 run, all passed
+
+Day 4: Dangerous area. Destination 4, 3 roads closed, 8 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 5 -> 3 -> 4
+  route cost 156 (out 84, back 72); baseline fewest-roads cost 164
+  truck (0/1 DP): value 254, 36 kg, 5 crates; baseline greedy value 254
+  windows: 12 available, DP value 323 (4 windows), greedy-EFT value 239, most windows 5
+  cable: Kruskal 177 over 7 roads, Prim 177
+  alarms: 30 released, mean wait 5.57 ticks, priority 9+ mean wait 0.0, queue ops heap 253 vs sorted array 135
+  checks: 6 run, all passed
+
+Day 5: Medical emergency. Destination 5, 1 roads closed, 8 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 5
+  route cost 26 (out 13, back 13); baseline fewest-roads cost 26
+  truck (0/1 DP): value 254, 36 kg, 5 crates; baseline greedy value 254
+  windows: 13 available, DP value 334 (5 windows), greedy-EFT value 284, most windows 5
+  cable: Kruskal 177 over 7 roads, Prim 177
+  alarms: 31 released, mean wait 6.35 ticks, priority 9+ mean wait 0.0, queue ops heap 297 vs sorted array 146
+  added alarm 31 (priority 10) released at tick 0
+  checks: 6 run, all passed
+
+Day 6: Flood. Destination 3, 6 roads closed, 8 locations reachable.
+  trip: round trip
+  route (Dijkstra): 0 -> 5 -> 3
+  route cost 71 (out 36, back 35); baseline fewest-roads cost 89
+  truck (0/1 DP): value 254, 36 kg, 5 crates; baseline greedy value 254
+  windows: 13 available, DP value 299 (4 windows), greedy-EFT value 239, most windows 5
+  cable: Kruskal 239 over 7 roads, Prim 239
+  alarms: 30 released, mean wait 5.57 ticks, priority 9+ mean wait 0.0, queue ops heap 253 vs sorted array 135
+  checks: 6 run, all passed
+
+Day 7: Evacuation. Destination 4, 6 roads closed, 8 locations reachable.
+  trip: one-way
+  route (Dijkstra): 0 -> 5 -> 3 -> 4
+  route cost 78 (out 78, back -); baseline fewest-roads cost 87
+  truck: no loading (evacuation)
+  windows: 13 available, DP value 345 (4 windows), greedy-EFT value 238, most windows 4
+  cable: Kruskal 239 over 7 roads, Prim 239
+  alarms: 30 released, mean wait 5.57 ticks, priority 9+ mean wait 0.0, queue ops heap 253 vs sorted array 135
+  checks: 4 run, all passed
+
