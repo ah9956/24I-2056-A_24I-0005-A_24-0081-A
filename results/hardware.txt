@@ -1,0 +1,8 @@
+python 3.13.18 (CPython)
+platform Linux-6.18.44-fc-v470-x86_64-with-glibc2.39
+CPU(s):                                  2
+Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz
+Thread(s) per core:                      1
+memory Mem: 7 GB
+timing: time.perf_counter, single thread, one warm-up then median of 5, data loading excluded
+memory: tracemalloc peak during one extra run, input built before tracing

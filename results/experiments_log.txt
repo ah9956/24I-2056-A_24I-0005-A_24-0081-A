@@ -1,0 +1,378 @@
+== S1
+  S1      merge_sort             size=     250 time=0.0002 ops=1013 OK 
+  S1      quicksort_first_pivot  size=     250 time=0.0017 ops=31125 OK 
+  S1      merge_sort             size=     500 time=0.0004 ops=2276 OK 
+  S1      quicksort_first_pivot  size=     500 time=0.0064 ops=124750 OK 
+  S1      merge_sort             size=    1000 time=0.0009 ops=5052 OK 
+  S1      quicksort_first_pivot  size=    1000 time=0.0256 ops=499500 OK 
+  S1      merge_sort             size=    2000 time=0.0017 ops=9935 OK 
+  S1      quicksort_first_pivot  size=    2000 time=0.0802 ops=1574425 OK 
+  S1      merge_sort             size=    4000 time=0.0017 ops=9935 OK 
+  S1      quicksort_first_pivot  size=    4000 time=0.0800 ops=1574425 OK 
+  S1      merge_sort             size=    1775 time=0.0017 ops=9935 OK 
+  S1      quicksort_first_pivot  size=    1775 time=0.0826 ops=1574425 OK 
+== A1
+  A1      knapsack_dp            size=      50 time=0.0007 ops=8310 OK value 1637
+  A1      greedy_ratio           size=      50 time=0.0001 ops=222 OK value 1628 = 99.45% of DP
+  A1      knapsack_dp            size=     100 time=0.0028 ops=33351 OK value 3256
+  A1      greedy_ratio           size=     100 time=0.0002 ops=546 OK value 3250 = 99.82% of DP
+  A1      knapsack_dp            size=     200 time=0.0108 ops=130393 OK value 6613
+  A1      greedy_ratio           size=     200 time=0.0005 ops=1310 OK value 6607 = 99.91% of DP
+  A1      knapsack_dp            size=     400 time=0.0437 ops=530743 OK value 13010
+  A1      greedy_ratio           size=     400 time=0.0009 ops=3038 OK value 13000 = 99.92% of DP
+  A1      knapsack_dp            size=     800 time=0.1744 ops=2096830 OK value 26104
+  A1      greedy_ratio           size=     800 time=0.0020 ops=6870 OK value 26104 = 100.00% of DP
+  A1      knapsack_dp            size=    1600 time=0.7831 ops=8221238 OK value 52219
+  A1      greedy_ratio           size=    1600 time=0.0044 ops=15336 OK value 52219 = 100.00% of DP
+== B1
+  B1      dijkstra_heap          size=     500 time=0.0012 ops=1998 OK 
+  B1      bellman_ford           size=     500 time=0.0007 ops=11988 OK 
+  B1      bfs                    size=     500 time=0.0002 ops=1998 OK 
+  F1      kruskal                size=     500 time=0.0018 ops=957 OK 
+  F1      prim_heap              size=     500 time=0.0018 ops=1998 OK 
+  B1      dijkstra_heap          size=    1000 time=0.0024 ops=3998 OK 
+  B1      bellman_ford           size=    1000 time=0.0016 ops=27986 OK 
+  B1      bfs                    size=    1000 time=0.0006 ops=3998 OK 
+  F1      kruskal                size=    1000 time=0.0039 ops=1969 OK 
+  F1      prim_heap              size=    1000 time=0.0040 ops=3998 OK 
+  B1      dijkstra_heap          size=    2000 time=0.0057 ops=7998 OK 
+  B1      bellman_ford           size=    2000 time=0.0041 ops=63984 OK 
+  B1      bfs                    size=    2000 time=0.0012 ops=7998 OK 
+  F1      kruskal                size=    2000 time=0.0088 ops=3993 OK 
+  F1      prim_heap              size=    2000 time=0.0095 ops=7998 OK 
+  B1      dijkstra_heap          size=    4000 time=0.0127 ops=15998 OK 
+  B1      bellman_ford           size=    4000 time=0.0118 ops=143982 OK 
+  B1      bfs                    size=    4000 time=0.0023 ops=15998 OK 
+  F1      kruskal                size=    4000 time=0.0185 ops=7990 OK 
+  F1      prim_heap              size=    4000 time=0.0197 ops=15998 OK 
+  B1      dijkstra_heap          size=    8000 time=0.0321 ops=31998 OK 
+  B1      bellman_ford           size=    8000 time=0.0216 ops=287982 OK 
+  B1      bfs                    size=    8000 time=0.0091 ops=31998 OK 
+  F1      kruskal                size=    8000 time=0.0525 ops=15986 OK 
+  F1      prim_heap              size=    8000 time=0.0478 ops=31998 OK 
+  B1      dijkstra_heap          size=   16000 time=0.0724 ops=63998 OK 
+  B1      bellman_ford           size=   16000 time=0.0641 ops=639980 OK 
+  B1      bfs                    size=   16000 time=0.0215 ops=63998 OK 
+  F1      kruskal                size=   16000 time=0.0964 ops=31988 OK 
+  F1      prim_heap              size=   16000 time=0.1056 ops=63998 OK 
+== B2
+  B2      dijkstra_heap          size=    2325 time=0.0047 ops=9294 OK fewest-roads/cheapest = 6.33
+  B2      dijkstra_heap          size=    1511 time=0.0011 ops=3022 OK fewest-roads/cheapest = 5.33
+  B2      dijkstra_heap          size=    1844 time=0.0019 ops=4388 OK fewest-roads/cheapest = 13.56
+  B2      dijkstra_heap          size=    2055 time=0.0017 ops=4726 OK fewest-roads/cheapest = 3.17
+  B2      dijkstra_heap          size=    1500 time=0.0007 ops=3000 OK fewest-roads/cheapest = 7.75
+  B2      dijkstra_heap          size=    1803 time=0.0016 ops=4012 OK fewest-roads/cheapest = 4.32
+  B2      dijkstra_heap          size=    2476 time=0.0013 ops=5140 OK fewest-roads/cheapest = 20.00
+  B2      dijkstra_heap          size=    2867 time=0.0041 ops=8598 OK fewest-roads/cheapest = 6.06
+  B2      dijkstra_heap          size=    2813 time=0.0040 ops=5680 OK fewest-roads/cheapest = 3.82
+  B2      dijkstra_heap          size=    1500 time=0.0011 ops=3000 OK fewest-roads/cheapest = 30.00
+  B2      dijkstra_heap          size=    1702 time=0.0025 ops=5216 OK fewest-roads/cheapest = 3.82
+  B2      dijkstra_heap          size=    2757 time=0.0047 ops=6118 OK fewest-roads/cheapest = 6.00
+  B2      dijkstra_heap          size=    2777 time=0.0032 ops=6658 OK fewest-roads/cheapest = 10.12
+  B2      dijkstra_heap          size=    2555 time=0.0025 ops=5344 OK fewest-roads/cheapest = 10.46
+  B2      dijkstra_heap          size=    2575 time=0.0025 ops=5708 OK fewest-roads/cheapest = 4.00
+  B2      dijkstra_heap          size=    1500 time=0.0011 ops=3004 OK fewest-roads/cheapest = 3.88
+  B2      dijkstra_heap          size=    2140 time=0.0024 ops=5734 OK fewest-roads/cheapest = 16.25
+  B2      dijkstra_heap          size=    2208 time=0.0012 ops=4416 OK fewest-roads/cheapest = 6.60
+  B2      dijkstra_heap          size=    2443 time=0.0025 ops=6240 OK fewest-roads/cheapest = 10.94
+  B2      dijkstra_heap          size=    1600 time=0.0010 ops=3202 OK fewest-roads/cheapest = 7.33
+  B2      dijkstra_heap          size=    2303 time=0.0026 ops=5316 OK fewest-roads/cheapest = 3.28
+  B2      dijkstra_heap          size=    2441 time=0.0012 ops=4882 OK fewest-roads/cheapest = 30.00
+  B2      dijkstra_heap          size=    1800 time=0.0009 ops=3600 OK fewest-roads/cheapest = 30.00
+  B2      dijkstra_heap          size=    1600 time=0.0020 ops=3200 OK fewest-roads/cheapest = 6.60
+  B2      dijkstra_heap          size=    2835 time=0.0028 ops=5670 OK fewest-roads/cheapest = 27.71
+  B2      dijkstra_heap          size=    1963 time=0.0045 ops=7846 OK fewest-roads/cheapest = 6.20
+  B2      dijkstra_heap          size=    1512 time=0.0012 ops=4158 OK fewest-roads/cheapest = 3.60
+  B2      dijkstra_heap          size=    2863 time=0.0058 ops=9106 OK fewest-roads/cheapest = 7.07
+  B2      dijkstra_heap          size=    1949 time=0.0048 ops=5844 OK fewest-roads/cheapest = 5.66
+  B2      dijkstra_heap          size=    1550 time=0.0029 ops=3686 OK fewest-roads/cheapest = 42.00
+  B2      dijkstra_heap          size=    1691 time=0.0026 ops=4152 OK fewest-roads/cheapest = 14.75
+  B2      dijkstra_heap          size=    1538 time=0.0019 ops=4244 OK fewest-roads/cheapest = 42.00
+  B2      dijkstra_heap          size=    2814 time=0.0018 ops=7280 OK fewest-roads/cheapest = 5.64
+  B2      dijkstra_heap          size=    1655 time=0.0008 ops=3310 OK fewest-roads/cheapest = 5.50
+  B2      dijkstra_heap          size=    1554 time=0.0012 ops=3318 OK fewest-roads/cheapest = 2.93
+  B2      dijkstra_heap          size=    1643 time=0.0013 ops=4524 OK fewest-roads/cheapest = 4.00
+  B2      dijkstra_heap          size=    1898 time=0.0018 ops=3796 OK fewest-roads/cheapest = 24.40
+  B2      dijkstra_heap          size=    2595 time=0.0018 ops=5190 OK fewest-roads/cheapest = 30.00
+  B2      dijkstra_heap          size=    1704 time=0.0024 ops=4168 OK fewest-roads/cheapest = 4.57
+  B2      dijkstra_heap          size=    1519 time=0.0011 ops=3696 OK fewest-roads/cheapest = 21.00
+== C1
+  C1      weighted_dp            size=    1000 time=0.0020 ops=8716 OK value 2468
+  C1      greedy_eft             size=    1000 time=0.0013 ops=8716 OK value 1754 = 71.1% of DP
+  C1      weighted_dp            size=    2000 time=0.0046 ops=18897 OK value 5780
+  C1      greedy_eft             size=    2000 time=0.0027 ops=18897 OK value 4222 = 73.0% of DP
+  C1      weighted_dp            size=    4000 time=0.0089 ops=40517 OK value 10937
+  C1      greedy_eft             size=    4000 time=0.0058 ops=40517 OK value 8000 = 73.1% of DP
+  C1      weighted_dp            size=    8000 time=0.0244 ops=87441 OK value 20500
+  C1      greedy_eft             size=    8000 time=0.0155 ops=87441 OK value 14935 = 72.9% of DP
+  C1      weighted_dp            size=   16000 time=0.0533 ops=179972 OK value 43873
+  C1      greedy_eft             size=   16000 time=0.0305 ops=179972 OK value 32743 = 74.6% of DP
+  C1      weighted_dp            size=   32000 time=0.1095 ops=376446 OK value 70834
+  C1      greedy_eft             size=   32000 time=0.0800 ops=376446 OK value 53028 = 74.9% of DP
+== D1
+  D1      binary_heap            size=    2000 time=0.0038 ops=63880 OK 
+  D1      sorted_array           size=    2000 time=0.0024 ops=212724 OK ops = comparisons + shifts
+  D1      bucket_queue           size=    2000 time=0.0014 ops=7821 OK 
+  D1      binary_heap            size=    4000 time=0.0091 ops=143799 OK 
+  D1      sorted_array           size=    4000 time=0.0053 ops=766788 OK ops = comparisons + shifts
+  D1      bucket_queue           size=    4000 time=0.0040 ops=15404 OK 
+  D1      binary_heap            size=    8000 time=0.0187 ops=311606 OK 
+  D1      sorted_array           size=    8000 time=0.0116 ops=3867762 OK ops = comparisons + shifts
+  D1      bucket_queue           size=    8000 time=0.0055 ops=37565 OK 
+  D1      binary_heap            size=   16000 time=0.0400 ops=691631 OK 
+  D1      sorted_array           size=   16000 time=0.0256 ops=14029186 OK ops = comparisons + shifts
+  D1      bucket_queue           size=   16000 time=0.0134 ops=81561 OK 
+  D1      binary_heap            size=   32000 time=0.0855 ops=1503250 OK 
+  D1      sorted_array           size=   32000 time=0.0564 ops=43710025 OK ops = comparisons + shifts
+  D1      bucket_queue           size=   32000 time=0.0228 ops=161102 OK 
+  D1      binary_heap            size=   64000 time=0.1790 ops=3209251 OK 
+  D1      sorted_array           size=   64000 time=0.1340 ops=160129821 OK ops = comparisons + shifts
+  D1      bucket_queue           size=   64000 time=0.0481 ops=329242 OK 
+== E1
+  E1      kmp                    size=   20000 time=0.0010 ops=21980 OK 
+  E1      naive                  size=   20000 time=0.0015 ops=22862 OK 
+  E1      rabin_karp             size=   20000 time=0.0041 ops=20000 OK 
+  E1      kmp                    size=   40000 time=0.0017 ops=40939 OK 
+  E1      naive                  size=   40000 time=0.0028 ops=40951 OK 
+  E1      rabin_karp             size=   40000 time=0.0083 ops=40000 OK 
+  E1      kmp                    size=   80000 time=0.0037 ops=85236 OK 
+  E1      naive                  size=   80000 time=0.0058 ops=86078 OK 
+  E1      rabin_karp             size=   80000 time=0.0165 ops=80000 OK 
+  E1      kmp                    size=  160000 time=0.0067 ops=163748 OK 
+  E1      naive                  size=  160000 time=0.0106 ops=163792 OK 
+  E1      rabin_karp             size=  160000 time=0.0323 ops=160000 OK 
+  E1      kmp                    size=  320000 time=0.0140 ops=329574 OK 
+  E1      naive                  size=  320000 time=0.0228 ops=332281 OK 
+  E1      rabin_karp             size=  320000 time=0.0648 ops=320000 OK 
+  E1      kmp                    size=  640000 time=0.0435 ops=680610 OK 
+  E1      naive                  size=  640000 time=0.0442 ops=680738 OK 
+  E1      rabin_karp             size=  640000 time=0.1305 ops=640000 OK 
+  E1t     kmp                    size=    6000 time=0.0006 ops=11961 OK 
+  E1t     naive                  size=    6000 time=0.0107 ops=238440 OK 
+  E1t     rabin_karp             size=    6000 time=0.0012 ops=5960 OK 
+  E1t     kmp                    size=   12000 time=0.0011 ops=23961 OK 
+  E1t     naive                  size=   12000 time=0.0210 ops=478440 OK 
+  E1t     rabin_karp             size=   12000 time=0.0025 ops=11960 OK 
+  E1t     kmp                    size=   24000 time=0.0022 ops=47961 OK 
+  E1t     naive                  size=   24000 time=0.0438 ops=958440 OK 
+  E1t     rabin_karp             size=   24000 time=0.0048 ops=23960 OK 
+  E1t     kmp                    size=   48000 time=0.0044 ops=94067 OK 
+  E1t     naive                  size=   48000 time=0.0831 ops=1843833 OK 
+  E1t     rabin_karp             size=   48000 time=0.0096 ops=47960 OK 
+  E1t     kmp                    size=   96000 time=0.0091 ops=189382 OK 
+  E1t     naive                  size=   96000 time=0.1741 ops=3736377 OK 
+  E1t     rabin_karp             size=   96000 time=0.0201 ops=95960 OK 
+== E2
+  E2      edit_dp_table          size=     100 time=0.0009 ops=10000 OK 
+  E2      edit_dp_two_rows       size=     100 time=0.0009 ops=10000 OK 
+  E2      edit_dp_table          size=     200 time=0.0032 ops=40000 OK 
+  E2      edit_dp_two_rows       size=     200 time=0.0032 ops=40000 OK 
+  E2      edit_dp_table          size=     400 time=0.0146 ops=160000 OK 
+  E2      edit_dp_two_rows       size=     400 time=0.0146 ops=160000 OK 
+  E2      edit_dp_table          size=     800 time=0.0734 ops=640000 OK 
+  E2      edit_dp_two_rows       size=     800 time=0.0673 ops=640000 OK 
+  E2      edit_dp_table          size=    1600 time=0.3412 ops=2560000 OK 
+  E2      edit_dp_two_rows       size=    1600 time=0.3138 ops=2560000 OK 
+  E2      edit_dp_table          size=    3200 time=1.5675 ops=10240000 OK 
+  E2      edit_dp_two_rows       size=    3200 time=1.2416 ops=10240000 OK 
+  E2r     edit_recursive         size=       4 time=0.0001 ops=481 OK 
+  E2r     edit_dp_table          size=       4 time=0.0000 ops=16 OK 
+  E2r     edit_recursive         size=       5 time=0.0002 ops=2524 OK 
+  E2r     edit_dp_table          size=       5 time=0.0000 ops=25 OK 
+  E2r     edit_recursive         size=       6 time=0.0011 ops=13483 OK 
+  E2r     edit_dp_table          size=       6 time=0.0000 ops=36 OK 
+  E2r     edit_recursive         size=       7 time=0.0036 ops=40084 OK 
+  E2r     edit_dp_table          size=       7 time=0.0000 ops=49 OK 
+  E2r     edit_recursive         size=       8 time=0.0244 ops=293038 OK 
+  E2r     edit_dp_table          size=       8 time=0.0000 ops=64 OK 
+  E2r     edit_recursive         size=       9 time=0.1427 ops=1722549 OK 
+  E2r     edit_dp_table          size=       9 time=0.0000 ops=81 OK 
+  E2r     edit_recursive         size=      10 time=0.7059 ops=8234603 OK 
+  E2r     edit_dp_table          size=      10 time=0.0000 ops=100 OK 
+== E3
+  E3      huffman                size=   25000 time=0.0012 ops=956 OK bits 122708 = 81.8% of fixed
+  E3      fixed_length           size=   25000 time=0.0011 ops=0 OK bits 150000
+  E3      huffman                size=   25000 time=0.0011 ops=891 OK bits 25711 = 17.1% of fixed
+  E3      fixed_length           size=   25000 time=0.0009 ops=0 OK bits 150000
+  E3      huffman                size=   50000 time=0.0022 ops=949 OK bits 246556 = 82.2% of fixed
+  E3      fixed_length           size=   50000 time=0.0022 ops=0 OK bits 300000
+  E3      huffman                size=   50000 time=0.0019 ops=919 OK bits 51345 = 17.1% of fixed
+  E3      fixed_length           size=   50000 time=0.0018 ops=0 OK bits 300000
+  E3      huffman                size=  100000 time=0.0047 ops=949 OK bits 493176 = 82.2% of fixed
+  E3      fixed_length           size=  100000 time=0.0042 ops=0 OK bits 600000
+  E3      huffman                size=  100000 time=0.0035 ops=915 OK bits 150163 = 25.0% of fixed
+  E3      fixed_length           size=  100000 time=0.0034 ops=0 OK bits 600000
+  E3      huffman                size=  200000 time=0.0084 ops=937 OK bits 986393 = 82.2% of fixed
+  E3      fixed_length           size=  200000 time=0.0086 ops=0 OK bits 1200000
+  E3      huffman                size=  200000 time=0.0101 ops=948 OK bits 429009 = 35.8% of fixed
+  E3      fixed_length           size=  200000 time=0.0068 ops=0 OK bits 1200000
+  E3      huffman                size=  400000 time=0.0170 ops=960 OK bits 2038400 = 84.9% of fixed
+  E3      fixed_length           size=  400000 time=0.0177 ops=0 OK bits 2400000
+  E3      huffman                size=  400000 time=0.0148 ops=966 OK bits 840879 = 35.0% of fixed
+  E3      fixed_length           size=  400000 time=0.0147 ops=0 OK bits 2400000
+  E3      huffman                size=  800000 time=0.0346 ops=950 OK bits 3941600 = 82.1% of fixed
+  E3      fixed_length           size=  800000 time=0.0326 ops=0 OK bits 4800000
+  E3      huffman                size=  800000 time=0.0269 ops=971 OK bits 2156006 = 44.9% of fixed
+  E3      fixed_length           size=  800000 time=0.0269 ops=0 OK bits 4800000
+== G1
+  G1      chain_dp               size=      25 time=0.0003 ops=2600 OK left-to-right / best = 24.78
+  G1      chain_dp               size=      50 time=0.0017 ops=20825 OK left-to-right / best = 27.66
+  G1      chain_dp               size=     100 time=0.0130 ops=166650 OK left-to-right / best = 30.91
+  G1      chain_dp               size=     200 time=0.1078 ops=1333300 OK left-to-right / best = 46.40
+  G1      chain_dp               size=     400 time=1.2771 ops=10666600 OK left-to-right / best = 47.53
+  G1      chain_dp               size=     600 time=5.4533 ops=35999900 OK left-to-right / best = 47.73
+  G1b     chain_brute            size=       4 time=0.0000 ops=27 OK 
+  G1b     chain_dp               size=       4 time=0.0000 ops=10 OK 
+  G1b     chain_brute            size=       6 time=0.0001 ops=243 OK 
+  G1b     chain_dp               size=       6 time=0.0000 ops=35 OK 
+  G1b     chain_brute            size=       8 time=0.0004 ops=2187 OK 
+  G1b     chain_dp               size=       8 time=0.0000 ops=84 OK 
+  G1b     chain_brute            size=      10 time=0.0034 ops=19683 OK 
+  G1b     chain_dp               size=      10 time=0.0000 ops=165 OK 
+  G1b     chain_brute            size=      12 time=0.0299 ops=177147 OK 
+  G1b     chain_dp               size=      12 time=0.0001 ops=286 OK 
+  G1b     chain_brute            size=      14 time=0.2640 ops=1594323 OK 
+  G1b     chain_dp               size=      14 time=0.0001 ops=455 OK 
+== G2
+  G2      rod_dp                 size=     125 time=0.0003 ops=7875 OK greedy = 100.00% of best
+  G2      rod_greedy             size=     125 time=0.0003 ops=125 OK 
+  G2      rod_dp                 size=     250 time=0.0009 ops=31375 OK greedy = 100.00% of best
+  G2      rod_greedy             size=     250 time=0.0008 ops=250 OK 
+  G2      rod_dp                 size=     500 time=0.0040 ops=125250 OK greedy = 100.00% of best
+  G2      rod_greedy             size=     500 time=0.0018 ops=500 OK 
+  G2      rod_dp                 size=    1000 time=0.0187 ops=500500 OK greedy = 100.00% of best
+  G2      rod_greedy             size=    1000 time=0.0038 ops=1000 OK 
+  G2      rod_dp                 size=    2000 time=0.0772 ops=2001000 OK greedy = 100.00% of best
+  G2      rod_greedy             size=    2000 time=0.0087 ops=2000 OK 
+  G2      rod_dp                 size=    2000 time=0.0797 ops=2001000 OK greedy = 100.00% of best
+  G2      rod_greedy             size=    2000 time=0.0085 ops=2000 OK 
+== H1
+  H1      dpll                   size=       7 time=0.0001 ops=4 OK 
+  H1      sat_brute              size=       7 time=0.0000 ops=89 OK 
+  H1      dpll                   size=      10 time=0.0001 ops=7 OK 
+  H1      sat_brute              size=      10 time=0.0000 ops=45 OK 
+  H1      dpll                   size=      14 time=0.0002 ops=5 OK 
+  H1      sat_brute              size=      14 time=0.0018 ops=6145 OK 
+  H1      dpll                   size=      20 time=0.0006 ops=15 OK 
+  H1      sat_brute              size=      20 time=0.0064 ops=33243 OK 
+  H1      dpll                   size=      28 time=0.0007 ops=15 OK 
+  H1      sat_brute              size=      28 time=2.0117 ops=8807585 OK 
+  H1      dpll                   size=      40 time=0.0013 ops=18 OK 
+  H1      sat_brute              size=      40 time= ops= DNF 2^40 assignments, refused (predicted far past 5 min)
+== H2
+  H2      subset_dp              size=       6 time=0.0001 ops=637 OK 
+  H2      subset_brute           size=       6 time=0.0000 ops=9 OK 
+  H2      subset_dp              size=       6 time=0.0006 ops=14647 OK 
+  H2      subset_brute           size=       6 time=0.0000 ops=64 OK 
+  H2      subset_dp              size=       9 time=0.0006 ops=13130 OK 
+  H2      subset_brute           size=       9 time=0.0000 ops=226 OK 
+  H2      subset_dp              size=       9 time=0.0016 ops=37906 OK 
+  H2      subset_brute           size=       9 time=0.0001 ops=512 OK 
+  H2      subset_dp              size=      13 time=0.0005 ops=10831 OK 
+  H2      subset_brute           size=      13 time=0.0000 ops=35 OK 
+  H2      subset_dp              size=      13 time=0.0036 ops=82226 OK 
+  H2      subset_brute           size=      13 time=0.0010 ops=8192 OK 
+  H2      subset_dp              size=      19 time=0.0014 ops=34036 OK 
+  H2      subset_brute           size=      19 time=0.0003 ops=2442 OK 
+  H2      subset_dp              size=      19 time=0.0069 ops=191090 OK 
+  H2      subset_brute           size=      19 time=0.0622 ops=524288 OK 
+  H2      subset_dp              size=      27 time=0.0016 ops=40756 OK 
+  H2      subset_brute           size=      27 time=0.0009 ops=6496 OK 
+  H2      subset_dp              size=      27 time=0.0155 ops=329734 OK 
+  H2      subset_brute           size=      27 time=16.2944 ops=134217728 OK 
+  H2      subset_dp              size=      64 time=0.0069 ops=199581 OK 
+  H2      subset_brute           size=      64 time= ops= DNF 2^64 subsets, refused (predicted far past 5 min)
+  H2      subset_dp              size=      64 time=0.0616 ops=2042714 OK 
+  H2      subset_brute           size=      64 time= ops= DNF 2^64 subsets, refused (predicted far past 5 min)
+  H2      subset_dp              size=     128 time=0.0184 ops=581717 OK 
+  H2      subset_brute           size=     128 time= ops= DNF 2^128 subsets, refused (predicted far past 5 min)
+  H2      subset_dp              size=     128 time=0.2248 ops=7911975 OK 
+  H2      subset_brute           size=     128 time= ops= DNF 2^128 subsets, refused (predicted far past 5 min)
+== H3
+  H3b     tsp_brute              size=       5 time=0.0001 ops=24 OK 
+  H3b     tsp_brute              size=       6 time=0.0002 ops=120 OK 
+  H3b     tsp_brute              size=       7 time=0.0010 ops=720 OK 
+  H3b     tsp_brute              size=       8 time=0.0068 ops=5040 OK 
+  H3b     tsp_brute              size=       9 time=0.0591 ops=40320 OK 
+  H3b     tsp_brute              size=      10 time=0.5835 ops=362880 OK 
+  H3b     tsp_brute              size=      11 time=6.5049 ops=3628800 OK 
+  H3      held_karp              size=       6 time=0.0001 ops=80 OK 
+  H3      held_karp              size=       8 time=0.0003 ops=448 OK 
+  H3      held_karp              size=      10 time=0.0019 ops=2304 OK 
+  H3      held_karp              size=      12 time=0.0104 ops=11264 OK 
+  H3      held_karp              size=      14 time=0.0556 ops=53248 OK 
+  H3      held_karp              size=      16 time=0.2945 ops=245760 OK 
+  H3h     nearest_neighbour      size=     200 time=0.0034 ops=19900 OK length 17006
+  H3h     nn_plus_2opt           size=     200 time=0.0383 ops=118206 OK length 14304 = 84.1% of NN
+  H3h     nearest_neighbour      size=     400 time=0.0112 ops=79800 OK length 32402
+  H3h     nn_plus_2opt           size=     400 time=0.1507 ops=476406 OK length 28438 = 87.8% of NN
+  H3h     nearest_neighbour      size=     800 time=0.0423 ops=319600 OK length 57854
+  H3h     nn_plus_2opt           size=     800 time=0.6082 ops=1912806 OK length 48696 = 84.2% of NN
+  H3h     nearest_neighbour      size=    1600 time=0.1589 ops=1279200 OK length 98214
+  H3h     nn_plus_2opt           size=    1600 time=2.7511 ops=8943207 OK length 82468 = 84.0% of NN
+  H3h     nearest_neighbour      size=    3200 time=0.6609 ops=5118400 OK length 228848
+  H3h     nn_plus_2opt           size=    3200 time=13.9774 ops=46036809 OK length 184484 = 80.6% of NN
+== H4
+  H4      vc_fpt                 size=       6 time=0.0000 ops=1 OK 
+  H4      vc_fpt_exact_min       size=       6 time=0.0000 ops=1 OK 
+  H4      vc_brute               size=       6 time=0.0000 ops=10 OK 
+  H4      vc_fpt                 size=       9 time=0.0000 ops=1 OK 
+  H4      vc_fpt_exact_min       size=       9 time=0.0000 ops=1 OK 
+  H4      vc_brute               size=       9 time=0.0001 ops=62 OK 
+  H4      vc_fpt                 size=      13 time=0.0001 ops=1 OK 
+  H4      vc_fpt_exact_min       size=      13 time=0.0000 ops=1 OK 
+  H4      vc_brute               size=      13 time=0.0003 ops=773 OK 
+  H4      vc_fpt                 size=      20 time=0.0001 ops=1 OK 
+  H4      vc_fpt_exact_min       size=      20 time=0.0001 ops=1 OK 
+  H4      vc_brute               size=      20 time=0.0183 ops=42825 OK 
+  H4      vc_fpt                 size=      28 time=0.0001 ops=1 OK 
+  H4      vc_fpt_exact_min       size=      28 time=0.0001 ops=4 OK 
+  H4      vc_brute               size=      28 time=14.9051 ops=30735883 OK 
+  H4      vc_fpt                 size=      40 time=0.0001 ops=1 OK 
+  H4      vc_fpt_exact_min       size=      40 time=0.0001 ops=1 OK 
+  H4      vc_brute               size=      40 time= ops= DNF subsets by size, refused above 30 nodes
+  H4      vc_fpt                 size=     100 time=0.0002 ops=1 OK 
+  H4      vc_fpt_exact_min       size=     100 time= ops= DNF exact minimum not attempted above 60 nodes
+  H4      vc_brute               size=     100 time= ops= DNF subsets by size, refused above 30 nodes
+  H4      vc_fpt                 size=     300 time=0.0024 ops=1 OK 
+  H4      vc_fpt_exact_min       size=     300 time= ops= DNF exact minimum not attempted above 60 nodes
+  H4      vc_brute               size=     300 time= ops= DNF subsets by size, refused above 30 nodes
+== I1
+  I1      closest_dc             size=     500 time=0.0023 ops=565 OK 
+  I1      closest_brute          size=     500 time=0.0174 ops=124750 OK 
+  I1      closest_dc             size=    1000 time=0.0043 ops=1116 OK 
+  I1      closest_brute          size=    1000 time=0.0696 ops=499500 OK 
+  I1      closest_dc             size=    2000 time=0.0080 ops=2179 OK 
+  I1      closest_brute          size=    2000 time=0.2743 ops=1999000 OK 
+  I1      closest_dc             size=    4000 time=0.0170 ops=4387 OK 
+  I1      closest_brute          size=    4000 time=1.1181 ops=7998000 OK 
+  I1      closest_dc             size=    8000 time=0.0380 ops=8773 OK 
+  I1      closest_brute          size=    8000 time=4.5150 ops=31996000 OK 
+  I1      closest_dc             size=   16000 time=0.0967 ops=17539 OK 
+  I1      closest_brute          size=   16000 time=17.9441 ops=127992000 OK 
+== I2
+  I2      karatsuba              size=     496 time=0.0006 ops=8837 OK 
+  I2      schoolbook             size=     496 time=0.0008 ops=15376 OK 
+  I2      karatsuba              size=    1000 time=0.0017 ops=26955 OK 
+  I2      schoolbook             size=    1000 time=0.0034 ops=62500 OK 
+  I2      karatsuba              size=    2000 time=0.0051 ops=80801 OK 
+  I2      schoolbook             size=    2000 time=0.0144 ops=250000 OK 
+  I2      karatsuba              size=    4000 time=0.0157 ops=242245 OK 
+  I2      schoolbook             size=    4000 time=0.0587 ops=1000000 OK 
+  I2      karatsuba              size=    8000 time=0.0472 ops=726795 OK 
+  I2      schoolbook             size=    8000 time=0.2740 ops=4000000 OK 
+  I2      karatsuba              size=   16000 time=0.1454 ops=2180483 OK 
+  I2      schoolbook             size=   16000 time=0.9863 ops=16000000 OK 
+== A2
+  A2      knapsack_dp            size=       5 time=0.0000 ops=74 OK 
+  A2      brute_force            size=       5 time=0.0000 ops=32 OK 
+  A2      knapsack_dp            size=       8 time=0.0001 ops=178 OK 
+  A2      brute_force            size=       8 time=0.0001 ops=256 OK 
+  A2      knapsack_dp            size=      12 time=0.0001 ops=486 OK 
+  A2      brute_force            size=      12 time=0.0006 ops=4096 OK 
+  A2      knapsack_dp            size=      18 time=0.0001 ops=1149 OK 
+  A2      brute_force            size=      18 time=0.0355 ops=262144 OK 
+  A2      knapsack_dp            size=      27 time=0.0003 ops=2648 OK 
+  A2      brute_force            size=      27 time=18.4615 ops=134217728 OK 
+  A2      knapsack_dp            size=      40 time=0.0006 ops=6076 OK 
+  A2      brute_force            size=      40 time= ops= DNF warm-up passed 300 s
