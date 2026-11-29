@@ -6,6 +6,7 @@
   python run.py campaign --default      the six campaign cases of the report
   python run.py all                     data check + default campaign + case reports
   python run.py experiments [--quick]   timing experiments (writes results/)
+  python run.py ui [--port 8000]        web interface (open http://127.0.0.1:8000)
 
 The master CSVs are read from ./Data_Phase2 unless LIFELINE_DATA points elsewhere.
 """
@@ -106,6 +107,12 @@ def cmd_experiments(args):
     return run_experiments.main(["--quick"] if args.quick else [])
 
 
+def cmd_ui(args):
+    sys.path.insert(0, os.path.join(ROOT, "ui"))
+    import server
+    return server.main(["--port", str(args.port), "--host", args.host])
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="LIFELINE relief-command engine")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -124,6 +131,10 @@ def main(argv=None):
     p = sub.add_parser("experiments")
     p.add_argument("--quick", action="store_true")
     p.set_defaults(fn=cmd_experiments)
+    p = sub.add_parser("ui")
+    p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--host", default="127.0.0.1")
+    p.set_defaults(fn=cmd_ui)
     args = ap.parse_args(argv)
     try:
         return args.fn(args)

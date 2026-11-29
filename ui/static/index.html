@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE Relief Command</title>
+<style>
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#14202e; --muted:#5d6b7a; --line:#dde3ea;
+  --navy:#0f2238; --navy2:#1b3652; --accent:#e8590c; --teal:#0b7285; --teal-bg:#e3f6f9;
+  --ok:#2b8a3e; --ok-bg:#e6f6e9; --bad:#c92a2a; --bad-bg:#fdeaea; --warn:#b35c00; --warn-bg:#fff3e0;
+  --out:#e8590c; --back:#1c7ed6; --fewest:#7048e8; --cable:#2f9e44; --closed:#e03131;
+  --radius:10px; --shadow:0 1px 2px rgba(15,34,56,.08),0 2px 8px rgba(15,34,56,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.brand small{display:block;font-weight:400;letter-spacing:0;opacity:.7;font-size:11px;margin-top:-2px}
+.top .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.12)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#69db7c}
+.pill.bad .dot{background:#ff8787}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px 20px;max-width:1500px;margin:0 auto}
+aside{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+aside h3{margin:0;padding:12px 14px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:3px 11px;font-size:12.5px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+aside input[type=search]{margin:0 14px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;width:calc(100% - 28px)}
+#caselist{overflow:auto;border-top:1px solid var(--line);flex:1;min-height:120px}
+.caseitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px 14px;border-bottom:1px solid #eef1f4}
+.caseitem:hover{background:#f1f5f9}
+.caseitem[aria-current=true]{background:var(--teal-bg);box-shadow:inset 3px 0 var(--teal)}
+.caseitem b{font-variant-numeric:tabular-nums;min-width:48px}
+.caseitem span.nm{color:var(--muted);font-size:12.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tier{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;background:#e9eef3;color:var(--navy2)}
+.tier.X{background:var(--warn-bg);color:var(--warn)}
+.more{padding:10px 14px;color:var(--muted);font-size:12.5px}
+main{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.casehead{padding:14px 18px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.casehead h1{margin:0;font-size:22px}
+.casehead .sub{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+.fact{font-size:12px;color:var(--muted)}
+.fact b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.trapflag{background:var(--warn-bg);color:var(--warn);font-weight:600;font-size:12px;padding:2px 9px;border-radius:99px}
+nav.tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:0;padding:9px 16px;color:var(--muted);border-bottom:3px solid transparent;font-weight:600}
+nav.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--accent)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:9px 10px;text-align:left;box-shadow:var(--shadow);position:relative;min-width:0}
+.day .n{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.day .ev{font-weight:650;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .st{font-size:12px;margin-top:2px;color:var(--ok)}
+.day.skip .st{color:var(--bad)}
+.day[aria-selected=true]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(232,89,12,.25)}
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:600}
+.btn.sec{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.panel{padding:14px 16px}
+.panel h2{margin:0 0 4px;font-size:15px}
+.panel .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.mapwrap{position:relative;background:#fbfcfd;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#map{width:100%;height:440px;display:block;cursor:grab;touch-action:none}
+#map.drag{cursor:grabbing}
+.maptools{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:12.5px}
+.maptools label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.legend i.sq{width:10px;height:10px;border:0;background:currentColor;border-radius:2px}
+.tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;padding:5px 9px;border-radius:6px;font-size:12px;z-index:50;display:none;max-width:260px}
+.kpis{display:grid;gap:10px}
+.kpi{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.kpi .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.kpi .vals{display:flex;gap:18px;align-items:baseline;margin-top:3px;flex-wrap:wrap}
+.kpi .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .v small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.kpi .v.base{color:var(--muted);font-weight:600;font-size:18px}
+.delta{font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#eef1f4;color:var(--muted)}
+.delta.good{background:var(--ok-bg);color:var(--ok)}
+.delta.warn{background:var(--warn-bg);color:var(--warn)}
+.checks{list-style:none;margin:0;padding:0;font-size:13px}
+.checks li{padding:3px 0;display:flex;gap:8px}
+.checks .ok{color:var(--ok);font-weight:700}.checks .no{color:var(--bad);font-weight:700}
+.banner{padding:11px 14px;border-radius:9px;margin-bottom:14px;background:var(--warn-bg);color:#7a3e00;border:1px solid #ffd8a8}
+.banner.bad{background:var(--bad-bg);color:#8a1c1c;border-color:#f5b7b7}
+.bar{height:26px;display:flex;border-radius:6px;overflow:hidden;background:#e9eef3;border:1px solid var(--line)}
+.bar span{display:block;height:100%;border-right:1px solid #fff;min-width:2px}
+.cratelist{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.crate{font-size:11.5px;border-radius:5px;padding:1px 6px;color:#fff;font-variant-numeric:tabular-nums}
+.crate.only{outline:2px solid var(--navy);outline-offset:1px}
+.rowlab{font-size:12.5px;font-weight:600;margin:10px 0 4px;display:flex;justify-content:space-between}
+table.t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid #eef1f4;text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child,table.t th.l,table.t td.l{text-align:left}
+table.t th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#f8fafb;position:sticky;top:0}
+table.t tr.sel td{background:var(--teal-bg)}
+table.t tr[data-day]{cursor:pointer}
+table.t tr[data-day]:hover td{background:#f1f5f9}
+table.t tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.scroll{overflow:auto}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.mod h2{display:flex;gap:10px;align-items:center}
+.mod h2 .L{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.mod p{margin:6px 0;font-size:13px}
+.badge{font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:4px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.no{background:var(--bad-bg);color:var(--bad)}
+.plots{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.plots figure{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;cursor:zoom-in}
+.plots img{width:100%;display:block}
+.plots figcaption{padding:6px 10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+pre.log{background:#0f2238;color:#d6e4f0;padding:12px 14px;border-radius:8px;overflow:auto;font-size:12px;max-height:340px;margin:0}
+.lightbox{position:fixed;inset:0;background:rgba(10,20,32,.82);display:none;place-items:center;z-index:60;padding:24px}
+.lightbox.on{display:grid}.lightbox img{max-width:min(1100px,94vw);max-height:90vh;background:#fff;border-radius:8px}
+.loading{display:flex;align-items:center;gap:12px;padding:26px;color:var(--muted)}
+.spin{width:20px;height:20px;border:3px solid #cfd8e1;border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.setup{max-width:720px;margin:60px auto;padding:26px 30px}
+.setup code,.setup pre{background:#eef2f6;border-radius:6px;padding:2px 6px}
+.setup pre{padding:10px 14px;overflow:auto}
+.empty{padding:50px;text-align:center;color:var(--muted)}
+svg text{font-family:inherit}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}aside{position:static;max-height:360px}.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.days{grid-template-columns:repeat(2,1fr)}.mods{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></div>
+    <div>LIFELINE<small>Algorithmic relief-command engine</small></div>
+  </div>
+  <div class="spacer"></div>
+  <span id="dsPill" class="pill"><span class="dot"></span><span id="dsText">connecting</span></span>
+  <button class="btn sec" id="btnCheck" style="padding:3px 10px;font-size:12px" title="Compare every CSV against CHECKSUMS.txt">Verify data</button>
+</header>
+<div id="root"></div>
+<div class="tip" id="tip"></div>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+"use strict";
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n == null ? "-" : (typeof n === "number" ? n.toLocaleString("en-US", {maximumFractionDigits: 2}) : n);
+const CAT = [["Food","F","#c97a00"],["Water","W","#1c7ed6"],["Medicine","M","#d6336c"],["Tool","T","#5f6b78"],["Rare","R","#7048e8"]];
+const S = {status:null, cases:[], filter:"group", q:"", shown:150, id:null, info:null, camp:null, day:1,
+           detail:{}, tab:"campaign", mods:null, evidence:null, layers:{cable:false, closed:true, fewest:true}, player:null};
+const layoutCache = {};
+let reqToken = 0;
+
+async function api(path){
+  const r = await fetch(path);
+  let j = null; try { j = await r.json(); } catch(e){}
+  if(!r.ok) throw new Error((j && j.error) || ("HTTP " + r.status));
+  return j;
+}
+
+/* ------------------------------------------------------------------ boot */
+async function boot(){
+  try {
+    S.status = await api("/api/status");
+  } catch(e){ S.status = {ok:false, error:e.message}; }
+  const pill = $("#dsPill");
+  if(!S.status.ok){
+    pill.classList.add("bad"); $("#dsText").textContent = "dataset not found";
+    $("#root").innerHTML = `<div class="card setup"><h1 style="margin-top:0">Master dataset not found</h1>
+      <p>${esc(S.status.error)}</p>
+      <p>To use the interface:</p>
+      <ol><li>Download the master dataset (see <code>README.md</code>).</li>
+      <li>Unzip the CSV files into <code>Data_Phase2/</code> in the project folder, or set <code>LIFELINE_DATA</code>.</li>
+      <li>Reload this page.</li></ol>
+      <button class="btn" onclick="location.reload()">Reload</button></div>`;
+    return;
+  }
+  $("#dsText").textContent = `${S.status.version} · ${S.status.cases.toLocaleString()} cases`;
+  const c = await api("/api/cases"); S.cases = c.cases;
+  if(!S.cases.some(x => x.id.startsWith(S.status.group_seed + "-"))) S.filter = "all";
+  $("#root").innerHTML = `<div class="layout"><aside id="side"></aside><main id="main"><div class="empty">Choose a case on the left to begin.</div></main></div>`;
+  renderSide();
+  const first = S.status.defaults[0] || (S.cases[0] && S.cases[0].id);
+  if(first) selectCase(first);
+}
+
+/* ------------------------------------------------------------------ sidebar */
+function filtered(){
+  const q = S.q.trim().toLowerCase(), seed = S.status.group_seed + "-";
+  return S.cases.filter(c => {
+    if(S.filter === "group" && !c.id.startsWith(seed)) return false;
+    if(["S","M","L","X"].includes(S.filter) && c.tier !== S.filter) return false;
+    if(S.filter === "trap" && !c.trap) return false;
+    if(q){ const hay = (c.id + " " + (S.status.studies[c.study]||"") + " " + c.tier + " " + (c.trap||"")).toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+}
+function renderSide(){
+  const f = filtered();
+  const chips = [["group","Group "+S.status.group_seed],["all","All"],["S","Tier S"],["M","Tier M"],["L","Tier L"],["X","Tier X"],["trap","Traps"]];
+  $("#side").innerHTML = `<h3>Cases</h3>
+    <div class="chips">${chips.map(([k,l]) => `<button class="chip" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join("")}</div>
+    <input type="search" id="q" placeholder="Search id, study or trap" value="${esc(S.q)}">
+    <div id="caselist">${f.slice(0, S.shown).map(c => `
+      <button class="caseitem" data-id="${esc(c.id)}" ${c.id===S.id?'aria-current="true"':''}>
+        <b>${esc(c.id)}</b><span class="nm">${esc(c.trap || S.status.studies[c.study] || "")}</span><span class="tier ${c.tier}">${c.tier}</span></button>`).join("")}
+      ${f.length > S.shown ? `<div class="more">${(f.length - S.shown).toLocaleString()} more. <a href="#" id="more">Show more</a></div>` : ""}
+      ${!f.length ? `<div class="more">No cases match.</div>` : ""}</div>`;
+  $("#side").onclick = e => {
+    const ch = e.target.closest(".chip"); if(ch){ S.filter = ch.dataset.f; S.shown = 150; renderSide(); return; }
+    const ci = e.target.closest(".caseitem"); if(ci){ selectCase(ci.dataset.id); return; }
+    if(e.target.id === "more"){ e.preventDefault(); S.shown += 400; renderSide(); }
+  };
+  const q = $("#q"); q.oninput = () => { S.q = q.value; S.shown = 150; const pos = q.selectionStart; renderSide(); const n = $("#q"); n.focus(); n.setSelectionRange(pos,pos); };
+}
+
+/* ------------------------------------------------------------------ case */
+async function selectCase(id){
+  stopPlayer();
+  const tok = ++reqToken;
+  S.id = id; S.info = null; S.camp = null; S.mods = null; S.detail = {}; S.day = 1; S.error = null;
+  renderSide(); renderMain();
+  try {
+    const info = await api("/api/case/" + id);
+    if(tok !== reqToken) return;
+    S.info = info; renderMain();
+    if(S.tab === "campaign") await loadCampaign(tok); else if(S.tab === "modules") await loadModules(tok);
+  } catch(e){ if(tok === reqToken){ S.error = e.message; renderMain(); } }
+}
+async function loadCampaign(tok){
+  if(S.camp) return;
+  try {
+    const c = await api("/api/campaign/" + S.id);
+    if(tok !== reqToken) return;
+    S.camp = c; S.day = 1; renderMain(); loadDay(S.day);
+  } catch(e){ if(tok === reqToken){ S.error = e.message; renderMain(); } }
+}
+async function loadDay(d){
+  const key = S.id + "/" + d;
+  if(!S.detail[key]){
+    try { S.detail[key] = await api(`/api/day/${S.id}/${d}`); }
+    catch(e){ S.detail[key] = {error:e.message}; }
+  }
+  if(S.day === d && S.tab === "campaign") renderDay();
+}
+async function loadModules(tok){
+  if(S.mods) return;
+  try { const m = await api("/api/modules/" + S.id); if(tok !== reqToken) return; S.mods = m; renderMain(); }
+  catch(e){ if(tok === reqToken){ S.mods = {error:e.message}; renderMain(); } }
+}
+async function setTab(t){
+  S.tab = t; stopPlayer(); renderMain();
+  const tok = reqToken;
+  if(t === "campaign" && S.info) await loadCampaign(tok);
+  if(t === "campaign" && S.camp) loadDay(S.day);
+  if(t === "modules" && S.info) await loadModules(tok);
+  if(t === "evidence" && !S.evidence){ S.evidence = await api("/api/evidence"); renderMain(); }
+}
+
+function renderMain(){
+  const m = $("#main"); if(!m) return;
+  let h = "";
+  const i = S.info;
+  if(i){
+    h += `<div class="card casehead">
+      <div><h1>Case ${esc(i.id)}</h1><div class="sub">Tier ${i.tier} · case study ${i.scenario}, ${esc(i.study)} ${i.trap ? `<span class="trapflag">${esc(i.trap)}</span>` : ""}</div></div>
+      <div class="facts">
+        <div class="fact">Truck capacity<b>${fmt(i.capacity)} kg</b></div>
+        ${Object.entries(i.counts).map(([k,v]) => `<div class="fact">${esc(k)}<b>${fmt(v)}</b></div>`).join("")}
+      </div></div>`;
+    if(i.issues.length) h += `<div class="banner">Validation layer: ${i.issues.map(esc).join("; ")}</div>`;
+  } else if(S.id && !S.error){
+    h += `<div class="card loading"><div class="spin"></div>Loading case ${esc(S.id)}</div>`;
+  }
+  if(S.error) h += `<div class="banner bad"><b>Could not show this case.</b> ${esc(S.error)}</div>`;
+  h += `<nav class="tabs" role="tablist">${[["campaign","Seven-day campaign"],["modules","All nine modules"],["evidence","Tests and experiments"]]
+        .map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("")}</nav>`;
+  h += `<div id="tabbody"></div>`;
+  m.innerHTML = h;
+  m.querySelector("nav.tabs").onclick = e => { const b = e.target.closest("button"); if(b) setTab(b.dataset.t); };
+  renderTab();
+}
+function renderTab(){
+  const b = $("#tabbody"); if(!b) return;
+  if(S.tab === "evidence") return renderEvidence(b);
+  if(!S.info){ b.innerHTML = S.error ? "" : ""; return; }
+  if(S.tab === "modules") return renderModules(b);
+  renderCampaign(b);
+}
+
+/* ------------------------------------------------------------------ campaign */
+function renderCampaign(b){
+  if(!S.camp){
+    b.innerHTML = S.error ? "" : `<div class="card loading"><div class="spin"></div>Running the seven-day campaign (each day plays the primary and the baseline algorithms)${S.info && S.info.tier !== "S" ? ". Larger tiers can take several seconds" : ""}.</div>`;
+    return;
+  }
+  const days = S.camp.days;
+  b.innerHTML = `
+    <div class="toolbar">
+      <button class="btn" id="play">Play the week</button>
+      <button class="btn sec" id="prev" aria-label="Previous day">&larr; Day</button>
+      <button class="btn sec" id="next" aria-label="Next day">Day &rarr;</button>
+      <span class="hint" style="color:var(--muted);font-size:12.5px">Click a day, or use the arrow keys. Every day compares our algorithm with its baseline on the same input.</span>
+    </div>
+    <div class="days" id="days">${days.map(d => { const p = d.primary, skip = p.route == null;
+      return `<button class="day ${skip?"skip":""}" data-d="${p.day}" aria-selected="${p.day===S.day}">
+        <div class="n">Day ${p.day}</div><div class="ev">${esc(p.event)}</div>
+        <div class="st">${skip ? "Trip skipped" : p.trip === "one-way" ? "One-way trip" : "Round trip"}</div></button>`; }).join("")}</div>
+    <div id="daybody"></div>
+    <div class="card panel" style="margin-top:14px"><h2>Week summary</h2>
+      <p class="hint">Primary algorithm against baseline for each day. Click a row to open that day.</p>
+      <div class="scroll">${summaryTable()}</div></div>`;
+  $("#days").onclick = e => { const d = e.target.closest(".day"); if(d) pickDay(+d.dataset.d); };
+  $("#prev").onclick = () => pickDay(Math.max(1, S.day - 1));
+  $("#next").onclick = () => pickDay(Math.min(7, S.day + 1));
+  $("#play").onclick = togglePlayer;
+  b.querySelector("table.t tbody").onclick = e => { const r = e.target.closest("tr[data-day]"); if(r) pickDay(+r.dataset.day); };
+  renderDay();
+}
+function pickDay(d){
+  S.day = d;
+  document.querySelectorAll(".day").forEach(x => x.setAttribute("aria-selected", +x.dataset.d === d));
+  document.querySelectorAll("tr[data-day]").forEach(x => x.classList.toggle("sel", +x.dataset.day === d));
+  renderDay(); loadDay(d);
+}
+function togglePlayer(){
+  if(S.player){ stopPlayer(); return; }
+  $("#play").textContent = "Stop"; S.day = 0;
+  const step = () => { if(S.day >= 7){ stopPlayer(); return; } pickDay(S.day + 1); };
+  step(); S.player = setInterval(step, 2600);
+}
+function stopPlayer(){ if(S.player){ clearInterval(S.player); S.player = null; const b = $("#play"); if(b) b.textContent = "Play the week"; } }
+document.addEventListener("keydown", e => {
+  if(S.tab !== "campaign" || !S.camp || /input|textarea/i.test(e.target.tagName)) return;
+  if(e.key === "ArrowRight") pickDay(Math.min(7, S.day + 1));
+  if(e.key === "ArrowLeft") pickDay(Math.max(1, S.day - 1));
+});
+
+function summaryTable(){
+  const rows = S.camp.days; let tl = [0,0,0,0,0,0];
+  const body = rows.map(d => { const p = d.primary, b = d.baseline, ok = p.all_checks_ok && b.all_checks_ok;
+    tl[0] += p.load_value||0; tl[1] += b.load_value||0; tl[2] += p.windows_value; tl[3] += b.windows_value; tl[4] += p.cable_cost; tl[5] += b.cable_cost;
+    return `<tr data-day="${p.day}" class="${p.day===S.day?"sel":""}"><td class="l">Day ${p.day} · ${esc(p.event)}</td>
+      <td class="l">${esc(p.trip)}</td><td>${fmt(p.route_cost)} / ${fmt(b.route_cost)}</td>
+      <td>${fmt(p.load_value)} / ${fmt(b.load_value)}</td><td>${fmt(p.windows_value)} / ${fmt(b.windows_value)}</td>
+      <td>${fmt(p.cable_cost)} / ${fmt(b.cable_cost)}</td><td>${fmt(p.alarm_mean_wait)}</td><td>${ok?'<span style="color:var(--ok);font-weight:700">all pass</span>':'<span style="color:var(--bad);font-weight:700">FAIL</span>'}</td></tr>`; }).join("");
+  return `<table class="t"><thead><tr><th class="l">Day</th><th class="l">Trip</th><th>Route cost<br>ours / baseline</th><th>Load value<br>DP / greedy</th><th>Window value<br>DP / greedy</th><th>Cable cost<br>Kruskal / Prim</th><th>Mean alarm wait (ticks)</th><th>Checks</th></tr></thead>
+    <tbody>${body}</tbody><tfoot><tr><td class="l">Week total</td><td></td><td></td><td>${fmt(tl[0])} / ${fmt(tl[1])}</td><td>${fmt(tl[2])} / ${fmt(tl[3])}</td><td>${fmt(tl[4])} / ${fmt(tl[5])}</td><td></td><td></td></tr></tfoot></table>`;
+}
+
+function delta(label, cls){ return `<span class="delta ${cls||""}">${label}</span>`; }
+function kpi(title, ours, base, nameO, nameB, better, unit){
+  // better: "low" or "high"; ours/base numbers or null
+  let d = "";
+  if(ours != null && base != null){
+    if(ours === base) d = delta("same result");
+    else {
+      const win = better === "low" ? ours < base : ours > base;
+      const ratio = better === "low" ? base / Math.max(ours,1e-9) : ours / Math.max(base,1e-9);
+      const pct = Math.abs(ours - base) / Math.max(Math.abs(base),1e-9) * 100;
+      d = win ? delta(ratio >= 2 ? `${ratio.toFixed(1)}x better` : `${pct.toFixed(1)}% better`, "good") : delta(`${pct.toFixed(1)}% worse`, "warn");
+    }
+  }
+  return `<div class="kpi"><div class="lab"><span>${title}</span>${d}</div><div class="vals">
+    <div class="v">${fmt(ours)}${unit?` <span style="font-size:12px;color:var(--muted);font-weight:500">${unit}</span>`:""}<small>${nameO}</small></div>
+    <div class="v base">${fmt(base)}<small>${nameB}</small></div></div></div>`;
+}
+
+function renderDay(){
+  const box = $("#daybody"); if(!box || !S.camp) return;
+  const dd = S.camp.days[S.day - 1]; if(!dd) return;
+  const p = dd.primary, b = dd.baseline;
+  const skip = p.route == null;
+  const det = S.detail[S.id + "/" + S.day];
+  let left = "";
+  if(skip) left += `<div class="banner bad" style="margin-bottom:10px"><b>Trip skipped.</b> Destination ${p.destination} cannot be reached from the HQ with ${p.blocked_roads} roads closed (${p.reachable_locations} of ${S.info.counts.locations} locations reachable). The engine reports this instead of inventing a route; truck loading is not planned.</div>`;
+  left += `<div class="card panel"><h2>Map of the day</h2>
+    <p class="hint">Day ${S.day}, ${esc(p.event)}: ${p.blocked_roads} roads closed, destination ${p.destination}.${det && det.map_partial ? " Large network: showing the area around the route." : ""}</p>
+    <div class="maptools">
+      <label><input type="checkbox" data-l="closed" ${S.layers.closed?"checked":""}> Closed roads</label>
+      <label><input type="checkbox" data-l="cable" ${S.layers.cable?"checked":""}> Cable layout (Kruskal)</label>
+      <label><input type="checkbox" data-l="fewest" ${S.layers.fewest?"checked":""}> Fewest-roads route (baseline)</label>
+      <button class="btn sec" id="resetmap" style="padding:1px 10px;font-size:12px">Reset view</button></div>
+    <div class="mapwrap"><svg id="map" role="img" aria-label="Road network map"></svg></div>
+    <div class="legend">
+      <span><i style="border-color:var(--out)"></i>Cheapest route out</span>
+      <span><i style="border-color:var(--back)"></i>Route back</span>
+      <span><i style="border-color:var(--fewest);border-top-style:dashed"></i>Fewest roads</span>
+      <span><i style="border-color:var(--closed);border-top-style:dashed"></i>Closed</span>
+      <span><i style="border-color:var(--cable)"></i>Cable</span>
+      <span><i class="sq" style="color:#0f2238"></i>HQ</span><span><i class="sq" style="color:#2b8a3e;border-radius:50%"></i>Shelter</span>
+      <span><i class="sq" style="color:#c92a2a;transform:rotate(45deg)"></i>Hospital</span><span><i class="sq" style="color:#9aa5b1;border-radius:50%"></i>Junction</span></div></div>`;
+  let right = `<div class="card panel"><h2>Decisions and baselines</h2><p class="hint">Our algorithm first, baseline second, same input.</p><div class="kpis">`;
+  right += skip ? `<div class="kpi"><div class="lab"><span>Route</span></div><div class="vals"><div class="v" style="font-size:17px">No route</div></div></div>`
+    : kpi("Route cost" + (p.trip==="one-way"?" (one way)":" (there and back)"), p.route_cost, b.route_cost, "Dijkstra, cheapest", "BFS, fewest roads", "low", "min");
+  right += p.load_value != null ? kpi("Truck load value", p.load_value, b.load_value, "0/1 knapsack DP", "ratio greedy", "high", "") :
+    `<div class="kpi"><div class="lab"><span>Truck load</span></div><div class="vals"><div class="v" style="font-size:15px;font-weight:600">${esc(p.load)}</div></div></div>`;
+  right += kpi("Rescue window value", p.windows_value, b.windows_value, `weighted DP (${p.windows_value_count} windows)`, `earliest-finish greedy (${b.windows_value_count})`, "high", "");
+  right += kpi("Cable cost", p.cable_cost, b.cable_cost, `Kruskal (${p.cable_roads} roads)`, "Prim", "low", "");
+  right += kpi("Mean alarm wait", p.alarm_mean_wait, b.alarm_mean_wait, `heap (${fmt(p.queue_ops)} ops)`, `sorted array (${fmt(b.queue_ops)} ops)`, "low", "ticks");
+  right += `</div><h2 style="margin-top:16px">Constraints checked</h2><ul class="checks">${p.checks.map(c => `<li><span class="${c.ok?"ok":"no"}">${c.ok?"&#10003;":"&#10007;"}</span>${esc(c.check)}</li>`).join("")}</ul>
+    ${p.extra_alarm ? `<p style="font-size:13px;margin:8px 0 0">Added alarm ${p.extra_alarm.alarm_id} (priority ${p.extra_alarm.priority}) was released at tick ${p.extra_alarm.released_at}.</p>` : ""}</div>`;
+  box.innerHTML = `<div class="grid2"><div>${left}</div><div>${right}</div></div>
+    <div class="grid2"><div class="card panel" id="truckbox"></div><div class="card panel" id="winbox"></div></div>
+    <div class="card panel" id="alarmbox" style="margin-bottom:0"></div>`;
+  if(!det){ ["#truckbox","#winbox","#alarmbox"].forEach(s => $(s).innerHTML = `<div class="loading"><div class="spin"></div>Loading day ${S.day} details</div>`);
+            $("#map").parentNode.innerHTML = `<div class="loading"><div class="spin"></div>Drawing map</div>`; return; }
+  if(det.error){ $("#map").parentNode.innerHTML = `<div class="banner bad">${esc(det.error)}</div>`; return; }
+  box.querySelectorAll(".maptools input").forEach(c => c.onchange = () => { S.layers[c.dataset.l] = c.checked; drawMap(det); });
+  drawMap(det); drawTruck(det); drawWindows(det); drawAlarms(det);
+}
+
+/* ------------------------------------------------------------------ map */
+function mulberry(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layout(det){
+  const key = S.id + ":" + det.nodes.length + ":" + det.nodes[0].id + ":" + det.nodes[det.nodes.length-1].id + ":" + det.edges.length;
+  if(layoutCache[key]) return layoutCache[key];
+  const nodes = det.nodes, n = nodes.length, idx = new Map(nodes.map((x,i) => [x.id, i]));
+  const adj = nodes.map(() => []);
+  for(const e of det.edges){ const a = idx.get(e.u), b = idx.get(e.v); adj[a].push(b); adj[b].push(a); }
+  // start from BFS rings around the HQ so the picture is stable
+  const depth = new Array(n).fill(-1), root = idx.has(0) ? idx.get(0) : 0, q = [root]; depth[root] = 0;
+  for(let h = 0; h < q.length; h++) for(const v of adj[q[h]]) if(depth[v] < 0){ depth[v] = depth[q[h]] + 1; q.push(v); }
+  const rnd = mulberry(7919 + n), W = 1000, H = 700;
+  const X = new Float64Array(n), Y = new Float64Array(n);
+  for(let i = 0; i < n; i++){ const r = 40 + Math.max(depth[i],0) * Math.min(30, 300 / Math.sqrt(n)); const a = rnd() * 6.2832; X[i] = W/2 + r * Math.cos(a); Y[i] = H/2 + r * Math.sin(a); }
+  const k = Math.sqrt(W * H / n) * 0.85, iters = n > 300 ? 90 : 170;
+  const dx = new Float64Array(n), dy = new Float64Array(n);
+  let t = W / 8;
+  for(let it = 0; it < iters; it++){
+    dx.fill(0); dy.fill(0);
+    for(let i = 0; i < n; i++) for(let j = i + 1; j < n; j++){
+      let ddx = X[i] - X[j], ddy = Y[i] - Y[j], d2 = ddx*ddx + ddy*ddy + 0.01;
+      if(d2 > k*k*16) continue;
+      const f = k*k / d2; ddx *= f; ddy *= f; dx[i] += ddx; dy[i] += ddy; dx[j] -= ddx; dy[j] -= ddy;
+    }
+    for(let i = 0; i < n; i++) for(const j of adj[i]) if(j > i){
+      const ddx = X[i] - X[j], ddy = Y[i] - Y[j], d = Math.sqrt(ddx*ddx + ddy*ddy) + 0.01, f = d / k;
+      dx[i] -= ddx * f; dy[i] -= ddy * f; dx[j] += ddx * f; dy[j] += ddy * f;
+    }
+    for(let i = 0; i < n; i++){
+      dx[i] += (W/2 - X[i]) * 0.01; dy[i] += (H/2 - Y[i]) * 0.01;
+      const d = Math.sqrt(dx[i]*dx[i] + dy[i]*dy[i]) + 0.01, s = Math.min(d, t) / d;
+      X[i] += dx[i] * s; Y[i] += dy[i] * s;
+    }
+    t *= 0.97;
+  }
+  const pos = new Map(nodes.map((x,i) => [x.id, [X[i], Y[i]]]));
+  layoutCache[key] = pos; return pos;
+}
+let view = null;
+function drawMap(det){
+  const svg = $("#map"); if(!svg) return;
+  const pos = layout(det);
+  let minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
+  for(const [x,y] of pos.values()){ minx = Math.min(minx,x); maxx = Math.max(maxx,x); miny = Math.min(miny,y); maxy = Math.max(maxy,y); }
+  const pad = 30; const full = [minx - pad, miny - pad, Math.max(maxx - minx + 2*pad, 60), Math.max(maxy - miny + 2*pad, 60)];
+  const keepView = view && view.key === S.id + ":" + det.day;
+  let focus = full;
+  if(det.map_partial){
+    const ids = [...new Set([0, det.destination, ...(det.route_out||[]), ...(det.route_back||[]), ...(det.fewest||[])])];
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    for(const id of ids){ const q = pos.get(id); if(!q) continue; a = Math.min(a,q[0]); c = Math.max(c,q[0]); b = Math.min(b,q[1]); d = Math.max(d,q[1]); }
+    if(a < 1e9) focus = [a - 60, b - 60, Math.max(c - a + 120, 150), Math.max(d - b + 120, 150)];
+  }
+  if(!keepView) view = {key: S.id + ":" + det.day, vb: focus.slice(), full: focus};
+  const n = det.nodes.length, small = n <= 60, nr = n > 200 ? 3.2 : n > 80 ? 4.5 : 7;
+  const sw = n > 200 ? 1 : 1.6;
+  const L = [];
+  const line = (e, cls, w, extra="") => { const a = pos.get(e.u), b = pos.get(e.v); return `<line class="${cls}" data-road="${e.no}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke-width="${w}" ${extra}/>`; };
+  for(const e of det.edges) L.push(line(e, "e", sw, `stroke="#c6cfd8"`));
+  if(S.layers.cable) for(const e of det.edges) if(e.cable) L.push(line(e, "ec", sw * 1.7, `stroke="var(--cable)" opacity=".75"`));
+  if(S.layers.closed) for(const e of det.edges) if(e.closed) L.push(line(e, "ex", sw * 1.7, `stroke="var(--closed)" stroke-dasharray="6 5"`));
+  if(S.layers.fewest) for(const e of det.edges) if(e.r.includes("f")) L.push(line(e, "ef", sw * 2.2, `stroke="var(--fewest)" stroke-dasharray="3 5" stroke-linecap="round"`));
+  for(const e of det.edges) if(e.r.includes("b")) L.push(line(e, "eb", sw * 2.6, `stroke="var(--back)" opacity=".9"`));
+  for(const e of det.edges) if(e.r.includes("o")) L.push(line(e, "eo", sw * 3, `stroke="var(--out)"`));
+  const onRoute = new Set([...(det.route_out||[]), ...(det.route_back||[])]);
+  for(const nd of det.nodes){
+    const [x,y] = pos.get(nd.id), isHQ = nd.id === 0, isDest = nd.id === det.destination;
+    let shape, r = nr;
+    if(isHQ) shape = `<rect x="${x-r-1.5}" y="${y-r-1.5}" width="${2*r+3}" height="${2*r+3}" rx="2" fill="#0f2238"/>`;
+    else if(nd.type === "S") shape = `<circle cx="${x}" cy="${y}" r="${r}" fill="#2b8a3e"/>`;
+    else if(nd.type === "H") shape = `<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" fill="#c92a2a" transform="rotate(45 ${x} ${y})"/>`;
+    else shape = `<circle cx="${x}" cy="${y}" r="${r*.62}" fill="${onRoute.has(nd.id)?"#5f6b78":"#9aa5b1"}"/>`;
+    const ring = isDest ? `<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="var(--out)" stroke-width="2.4"/>` : "";
+    const label = (isHQ || isDest || (small && nd.type !== "J") || (small && onRoute.has(nd.id))) ? `<text x="${x}" y="${y - r - 6}" text-anchor="middle" font-size="${isHQ||isDest?12:10}" font-weight="${isHQ||isDest?700:500}" fill="#14202e" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">${isHQ ? "HQ" : isDest ? "Dest " + nd.id : nd.id}</text>` : "";
+    L.push(`<g class="nd" data-id="${nd.id}">${ring}${shape}${label}<circle cx="${x}" cy="${y}" r="${r+4}" fill="transparent"/></g>`);
+  }
+  svg.setAttribute("viewBox", view.vb.join(" "));
+  svg.innerHTML = L.join("");
+  const byId = new Map(det.nodes.map(x => [x.id, x]));
+  const tip = $("#tip");
+  svg.onmousemove = ev => {
+    const g = ev.target.closest(".nd"), ln = ev.target.closest("line");
+    let txt = null;
+    if(g){ const nd = byId.get(+g.dataset.id); txt = `Location ${nd.id} (${{D:"depot / HQ",S:"shelter",H:"hospital",J:"junction"}[nd.type]}), penalty ${nd.pen}`; }
+    else if(ln){ const e = det.edges.find(x => x.no === +ln.dataset.road); if(e) txt = `Road ${e.no}: ${e.u} - ${e.v}, ${e.m} min${e.closed?", CLOSED today":""}${e.cable?", in cable layout":""}`; }
+    if(txt){ tip.textContent = txt; tip.style.display = "block"; tip.style.left = ev.clientX + 14 + "px"; tip.style.top = ev.clientY + 14 + "px"; } else tip.style.display = "none";
+  };
+  svg.onmouseleave = () => tip.style.display = "none";
+  // pan and zoom
+  let drag = null;
+  svg.onpointerdown = ev => { drag = {x: ev.clientX, y: ev.clientY, vb: view.vb.slice()}; svg.classList.add("drag"); svg.setPointerCapture(ev.pointerId); };
+  svg.onpointermove = ev => { if(!drag) return; const r = svg.getBoundingClientRect(), s = drag.vb[2] / r.width;
+    view.vb[0] = drag.vb[0] - (ev.clientX - drag.x) * Math.max(s, drag.vb[3] / r.height); view.vb[1] = drag.vb[1] - (ev.clientY - drag.y) * Math.max(s, drag.vb[3] / r.height); svg.setAttribute("viewBox", view.vb.join(" ")); };
+  svg.onpointerup = () => { drag = null; svg.classList.remove("drag"); };
+  svg.onwheel = ev => { ev.preventDefault(); const r = svg.getBoundingClientRect(), f = ev.deltaY < 0 ? 0.8 : 1.25, vb = view.vb;
+    const k = Math.max(vb[2] / r.width, vb[3] / r.height);
+    const mx = vb[0] + (ev.clientX - r.left) * k, my = vb[1] + (ev.clientY - r.top) * k;
+    vb[0] = mx - (mx - vb[0]) * f; vb[1] = my - (my - vb[1]) * f; vb[2] *= f; vb[3] *= f; svg.setAttribute("viewBox", vb.join(" ")); };
+  $("#resetmap").onclick = () => { view.vb = view.full.slice(); svg.setAttribute("viewBox", view.vb.join(" ")); };
+}
+
+/* ------------------------------------------------------------------ truck, windows, alarms */
+function drawTruck(det){
+  const box = $("#truckbox"), t = det.truck;
+  if(!t.dp){ box.innerHTML = `<h2>Truck load</h2><p class="hint">${esc(t.note)}</p>`; return; }
+  const cap = det.capacity, inGreedy = new Set(t.greedy.crates.map(c => c.id)), inDp = new Set(t.dp.crates.map(c => c.id));
+  const bar = (res, other) => `<div class="bar" role="img" aria-label="Truck filled ${res.weight} of ${cap} kg">${res.crates.map(c => `<span title="Crate ${c.id}: ${CAT[c.cat][0]}, ${c.w} kg, value ${c.v}" style="width:${c.w / cap * 100}%;background:${CAT[c.cat][2]}"></span>`).join("")}</div>
+     <div class="cratelist">${res.crates.map(c => `<span class="crate ${other.has(c.id)?"":"only"}" style="background:${CAT[c.cat][2]}" title="${CAT[c.cat][0]}">#${c.id} ${CAT[c.cat][1]} ${c.w}kg / ${c.v}</span>`).join("")}</div>`;
+  box.innerHTML = `<h2>Truck load</h2><p class="hint">${det.truck.total_crates} crates on the dock, capacity ${fmt(cap)} kg. Crates marked with an outline are not in the other plan.</p>
+    <div class="rowlab"><span>0/1 knapsack DP (ours)</span><span>value ${fmt(t.dp.value)} · ${t.dp.weight}/${cap} kg</span></div>${bar(t.dp, inGreedy)}
+    <div class="rowlab"><span>Ratio greedy (baseline)</span><span>value ${fmt(t.greedy.value)} · ${t.greedy.weight}/${cap} kg</span></div>${bar(t.greedy, inDp)}
+    <div class="legend" style="margin-top:12px">${CAT.map(c => `<span><i class="sq" style="color:${c[2]}"></i>${c[1]} ${c[0]}</span>`).join("")}</div>`;
+}
+function drawWindows(det){
+  const box = $("#winbox"), w = det.windows, rowH = 40;
+  const bins = new Array(144).fill(0);
+  for(const x of w.all) if(!x.off) for(let b = Math.floor(x.s / 10); b < Math.ceil(x.f / 10); b++) bins[b]++;
+  const mx = Math.max(1, ...bins), by = new Map(w.all.map(x => [x.id, x]));
+  const strip = (ids, color, y) => ids.map(id => { const x = by.get(id); return `<rect x="${x.s}" y="${y}" width="${Math.max(x.f - x.s, 3)}" height="${rowH}" rx="3" fill="${color}" stroke="#fff" stroke-width="2"><title>Window ${x.id}: minutes ${x.s} to ${x.f}, value ${x.v}</title></rect>`; }).join("");
+  const dens = bins.map((c,i) => `<rect x="${i*10}" y="${100 - c / mx * 70}" width="9" height="${c / mx * 70}" fill="#c6cfd8"/>`).join("");
+  const ticks = [0,4,8,12,16,20,24].map(h => `<g><line x1="${h*60}" x2="${h*60}" y1="318" y2="328" stroke="#5d6b7a" stroke-width="2"/><text x="${h*60}" y="362" font-size="38" text-anchor="${h===0?"start":h===24?"end":"middle"}" fill="#5d6b7a">${String(h).padStart(2,"0")}:00</text></g>`).join("");
+  const off = w.all.filter(x => x.off).length;
+  box.innerHTML = `<h2>Rescue windows</h2><p class="hint">${w.all.length - off} windows available (${off} closed by the day rule). Chosen windows never overlap; touching is allowed.</p>
+    <svg viewBox="0 0 1440 380" style="width:100%;height:auto" role="img" aria-label="Chosen rescue windows over the day">
+      <text x="0" y="30" font-size="36" fill="#5d6b7a">Windows open at once (peak ${mx})</text>${dens}
+      <text x="0" y="168" font-size="36" fill="#0b7285" font-weight="600">Weighted DP: ${w.dp.ids.length} windows, value ${fmt(w.dp.value)}</text>${strip(w.dp.ids, "#0b7285", 180)}
+      <text x="0" y="266" font-size="36" fill="#e8590c" font-weight="600">Earliest-finish greedy: ${w.greedy.ids.length} windows, value ${fmt(w.greedy.value)}</text>${strip(w.greedy.ids, "#e8590c", 274)}${ticks}</svg>
+    <p style="font-size:12px;color:var(--muted);margin:6px 0 0">Horizontal axis: time of day (00:00 to 24:00). Most windows any compatible set can hold: ${w.count.n}.</p>`;
+}
+function drawAlarms(det){
+  const a = det.alarms, box = $("#alarmbox");
+  const W = 520, H = 190, ml = 48, mb = 34, mt = 10, mr = 10;
+  const maxT = Math.max(1, a.last_tick), maxB = Math.max(1, ...a.backlog.map(p => p[1]));
+  const X = t => ml + t / maxT * (W - ml - mr), Y = v => H - mb - v / maxB * (H - mb - mt);
+  const pts = a.backlog.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+  const yt = [0, .5, 1].map(f => { const v = Math.round(maxB * f); return `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e5eaef"/><text x="${ml-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5d6b7a">${v}</text>`; }).join("");
+  const xt = [0, .5, 1].map(f => `<text x="${X(maxT*f)}" y="${H-mb+15}" font-size="11" text-anchor="middle" fill="#5d6b7a">${Math.round(maxT*f)}</text>`).join("");
+  const bp = a.by_priority, bw = 330, bh = 190, bl = 44, bb = 34, bmax = Math.max(1, ...bp.map(x => x.mean));
+  const bars = bp.map((x,i) => { const w = (bw - bl - 10) / bp.length, h = x.mean / bmax * (bh - bb - 20);
+    return `<rect x="${bl + i*w + 3}" y="${bh - bb - h}" width="${w - 6}" height="${h}" rx="2" fill="${x.p >= 9 ? "#c92a2a" : "#0b7285"}"><title>Priority ${x.p}: ${x.n} alarms, mean wait ${x.mean.toFixed(2)} ticks, longest ${x.max}</title></rect><text x="${bl + i*w + w/2}" y="${bh - bb + 14}" font-size="11" text-anchor="middle" fill="#5d6b7a">${x.p}</text>`; }).join("");
+  box.innerHTML = `<h2>Alarm queue</h2><p class="hint">${fmt(a.count)} alarms, one answered per tick, most urgent first (priority, then arrival, then id).${a.extra ? ` The extra priority-${a.extra.priority} alarm #${a.extra.id} was answered at tick ${a.extra.released}.` : ""}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <figure style="margin:0;flex:1 1 380px"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Alarms waiting over time">${yt}${xt}<polyline points="${pts}" fill="none" stroke="#0b7285" stroke-width="2"/>
+        <text x="${(ml+W)/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="#5d6b7a">Time (tick)</text>
+        <text transform="translate(12 ${(H-mb)/2+10}) rotate(-90)" font-size="11" text-anchor="middle" fill="#5d6b7a">Alarms waiting (count)</text></svg>
+        <figcaption style="font-size:12px;color:var(--muted)">Backlog of unanswered alarms. A line that never returns to zero means arrivals outpace the one-per-tick answer rate.</figcaption></figure>
+      <figure style="margin:0;flex:1 1 300px"><svg viewBox="0 0 ${bw} ${bh}" style="width:100%;height:auto" role="img" aria-label="Mean wait by priority">
+        <line x1="${bl}" x2="${bw-10}" y1="${bh-bb}" y2="${bh-bb}" stroke="#9aa5b1"/>
+        <text x="${bl-6}" y="${bh-bb}" font-size="11" text-anchor="end" fill="#5d6b7a">0</text><text x="${bl-6}" y="${bh-bb-(bh-bb-20)+4}" font-size="11" text-anchor="end" fill="#5d6b7a">${bmax.toFixed(bmax<10?1:0)}</text>${bars}
+        <text x="${(bl+bw)/2}" y="${bh-4}" font-size="11" text-anchor="middle" fill="#5d6b7a">Alarm priority (10 most urgent)</text>
+        <text transform="translate(11 ${(bh-bb)/2+10}) rotate(-90)" font-size="11" text-anchor="middle" fill="#5d6b7a">Mean wait (ticks)</text></svg>
+        <figcaption style="font-size:12px;color:var(--muted)">Mean wait by priority. Red bars are priority 9 and 10.</figcaption></figure></div>`;
+}
+
+/* ------------------------------------------------------------------ modules tab */
+function renderModules(b){
+  if(!S.mods){ b.innerHTML = `<div class="card loading"><div class="spin"></div>Running all nine modules on case ${esc(S.id)}${S.info.tier !== "S" ? ". Tier M, L and X cases can take several seconds" : ""}.</div>`; return; }
+  if(S.mods.error){ b.innerHTML = `<div class="banner bad">${esc(S.mods.error)}</div>`; return; }
+  const line = l => `<p>${esc(l).replace(/\(claim (\d+): match\)/g, '<span class="badge ok">matches claim $1</span>').replace(/\(claim (\d+): MISMATCH\)/g, '<span class="badge no">claim $1 MISMATCH</span>').replace(/\b(all match)\b/g,'<span class="badge ok">$1</span>')}</p>`;
+  b.innerHTML = `<p class="hint" style="color:var(--muted)">Each module runs on this case's own data. Where the case is tier S, results are compared with the authors' exhaustive-search claims.</p>
+    <div class="mods">${S.mods.modules.map(m => `<div class="card panel mod"><h2><span class="L">${m.letter}</span>${esc(m.name)}</h2>${m.lines.map(line).join("")}</div>`).join("")}</div>`;
+}
+
+/* ------------------------------------------------------------------ evidence tab */
+function mdTable(md){
+  const rows = md.split("\n").filter(l => l.trim().startsWith("|"));
+  if(rows.length < 3) return "";
+  const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(s => s.trim());
+  const head = cells(rows[0]);
+  return `<div class="scroll"><table class="t"><thead><tr>${head.map((h,i) => `<th class="${i<3?"l":""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.slice(2).map(r => `<tr>${cells(r).map((c,i) => `<td class="${i<3?"l":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function renderEvidence(b){
+  const e = S.evidence;
+  if(!e){ b.innerHTML = `<div class="card loading"><div class="spin"></div>Loading results</div>`; return; }
+  const t = e.tests;
+  b.innerHTML = `<div class="grid2">
+    <div class="card panel"><h2>Test suite</h2><p class="hint">From results/test_report.txt (unit, reference and integration tests).</p>
+      <div class="kpi"><div class="lab"><span>Result</span>${t.status === "OK" ? delta("all passed","good") : delta(t.status,"warn")}</div><div class="vals"><div class="v">${t.ran ?? "-"}<small>tests run</small></div><div class="v base">${t.seconds ?? "-"} s<small>duration</small></div></div></div></div>
+    <div class="card panel"><h2>Fault injection</h2><p class="hint">Each injected fault must make a test fail.</p><pre class="log">${esc(e.fault_injection || "results/fault_injection.txt not found")}</pre></div></div>
+    <div class="card panel" style="margin-bottom:14px"><h2>Primary algorithm against baseline</h2><p class="hint">Largest size where both finished (results/comparison_tables.md).</p>${mdTable(e.comparison) || "<p class='hint'>comparison_tables.md not found</p>"}</div>
+    <div class="card panel"><h2>Experiment plots</h2><p class="hint">Click a plot to enlarge. Every plot has labelled axes, a legend and a caption in the report.</p>
+      <div class="plots">${e.plots.map(p => `<figure data-src="/plots/${esc(p.file)}"><img loading="lazy" src="/plots/${esc(p.file)}" alt="${esc(p.title)}"><figcaption>${esc(p.title)}</figcaption></figure>`).join("") || "<p class='hint'>No plots found in results/plots.</p>"}</div></div>`;
+  b.querySelector(".plots").onclick = ev => { const f = ev.target.closest("figure"); if(f){ $("#lb img").src = f.dataset.src; $("#lb").classList.add("on"); } };
+}
+$("#lb").onclick = () => $("#lb").classList.remove("on");
+document.addEventListener("keydown", e => { if(e.key === "Escape") $("#lb").classList.remove("on"); });
+
+$("#btnCheck").onclick = async () => {
+  const btn = $("#btnCheck"); btn.disabled = true; btn.textContent = "Checking";
+  try { const r = await api("/api/checksums"); const bad = r.files.filter(f => !f.ok);
+    alert(r.ok ? `All ${r.files.length} dataset files match CHECKSUMS.txt.` : `Checksum mismatch in: ${bad.map(f => f.name).join(", ")}`);
+  } catch(e){ alert("Could not verify: " + e.message); }
+  btn.disabled = false; btn.textContent = "Verify data";
+};
+boot();
+</script>
+</body>
+</html>
